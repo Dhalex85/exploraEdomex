@@ -32,31 +32,30 @@ export function useRouteScroll() {
   useLayoutEffect(() => {
     restoring.current = true;
     activeKey.current = location.key;
-    const frame = requestAnimationFrame(() => {
-      const id = location.hash === "#destinos" ? "municipios" : location.hash.slice(1);
-      const target = id ? document.getElementById(id) : null;
-      const saved = navigation === "POP" ? positions.current.get(location.key) : undefined;
-      if (saved) window.scrollTo({ left: saved.x, top: saved.y, behavior: "instant" });
-      else if (target) {
-        const content = target.querySelector<HTMLElement>(".section-heading, .explore-heading") ?? target;
-        content.scrollIntoView({ behavior: "instant" });
-      }
-      else window.scrollTo({ top: 0, behavior: "instant" });
+    // Layout is committed here. Deferring this work could steal focus/scroll
+    // from a second click made immediately after navigating.
+    const id = location.hash === "#destinos" ? "municipios" : location.hash.slice(1);
+    const target = id ? document.getElementById(id) : null;
+    const saved = navigation === "POP" ? positions.current.get(location.key) : undefined;
+    if (saved) window.scrollTo({ left: saved.x, top: saved.y, behavior: "instant" });
+    else if (target) {
+      const content = target.querySelector<HTMLElement>(".section-heading, .explore-heading") ?? target;
+      content.scrollIntoView({ behavior: "instant" });
+    }
+    else window.scrollTo({ top: 0, behavior: "instant" });
 
-      if (target) {
-        const heading = target.matches("h1,h2,h3") ? target : target.querySelector<HTMLElement>("h1,h2,h3");
-        if (heading) {
-          heading.setAttribute("tabindex", "-1");
-          heading.classList.add("route-focus-target");
-          heading.focus({ preventScroll: true });
-        }
-      } else if (previousPath.current !== location.pathname) {
-        document.getElementById("contenido")?.focus({ preventScroll: true });
+    if (target) {
+      const heading = target.matches("h1,h2,h3") ? target : target.querySelector<HTMLElement>("h1,h2,h3");
+      if (heading) {
+        heading.setAttribute("tabindex", "-1");
+        heading.classList.add("route-focus-target");
+        heading.focus({ preventScroll: true });
       }
-      previousPath.current = location.pathname;
-      positions.current.set(location.key, { x: window.scrollX, y: window.scrollY });
-      restoring.current = false;
-    });
-    return () => cancelAnimationFrame(frame);
+    } else if (previousPath.current !== location.pathname) {
+      document.getElementById("contenido")?.focus({ preventScroll: true });
+    }
+    previousPath.current = location.pathname;
+    positions.current.set(location.key, { x: window.scrollX, y: window.scrollY });
+    restoring.current = false;
   }, [location.pathname, location.hash, location.key, navigation]);
 }

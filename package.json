@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "build:pages": "tsc --noEmit && vite build --base=/exploraEdomex/",
     "preview": "vite preview",
+    "audit:site": "node scripts/audit-site.mjs",
     "predeploy": "npm run build:pages",
     "deploy": "gh-pages -d dist"
   },
@@ -26,7 +27,6 @@
     "gh-pages": "^6.3.0",
     "postcss": "^8.4.49",
     "sharp": "^0.35.5",
-    "tailwindcss": "^3.4.17",
     "typescript": "~5.6.3",
     "vite": "^6.0.7"
   }

@@ -15,7 +15,8 @@ La barra principal es **Inicio · Municipios ▾ · Lugares destacados**. Los mu
 - npm run build: tipos estrictos y compilación con base raíz.
 - npm run build:pages: compilación para /exploraEdomex/.
 - npm run preview -- --base=/exploraEdomex/: revisar esa compilación.
-No hay configuración de lint. No se añadieron dependencias durante esta reparación.
+- npm run audit:site: validar imágenes, originales, referencias públicas y módulos sin uso.
+No hay configuración de lint. Tailwind y sus paquetes exclusivos se retiraron porque el sitio utiliza CSS propio; se conserva Autoprefixer.
 
 ## Rutas
 - /#/ — inicio, con anclas #municipios y #destacados.
@@ -38,7 +39,7 @@ La portada actual usa una fotografía aérea de Villa del Carbón de Oscar Garci
 
 Regeneración de la portada: node scripts/prepare-aerial-cover.mjs.
 Regeneración de fotografías documentales: node scripts/prepare-editorial-images.mjs.
-El script antiguo prepare-destination-images.mjs contiene referencias de otros restaurantes: no usarlas como fotos de San Francisco.
+Los scripts antiguos y las imágenes sin uso de prototipos anteriores se retiraron. public/images/credits.md documenta solo el material vigente.
 
 Otumba incorpora **Primera edición**, video aéreo propio del equipo, como portada editorial vertical. Reproducción bajo demanda, controles nativos, descripción visual accesible y póster extraído del video. MP4 optimizados de 36.2 MB (608 × 1080) y 14.6 MB (406 × 720, móvil). El original de 302 MB permanece intacto fuera del repositorio; solo se eliminaron sus franjas negras y su pista de audio vacía. Preparación y datos técnicos en public/videos/otumba/README.md. El video se conserva sin cambios al incorporar las tres fotografías nuevas.
 
@@ -50,9 +51,9 @@ node scripts/prepare-favicon.mjs genera el favicon desde el lente sin sobrescrib
 Blanco/grafito, azul de acción, solar y acentos bugambilia/coral. Georgia para títulos, Archivo para lectura. El movimiento respeta reduced-motion.
 
 ## Verificación y entrega
-Auditoría y límites en DESIGN-RESCUE.md. TypeScript/build:pages correctos. Inicio, menú agrupado, fichas y destacados revisados en escritorio y móvil; consola sin errores en las vistas comprobadas.
-JS principal: 73.83 KB gzip; CSS: 8.74 KB gzip. Reproducción, pausa y selección de la versión móvil comprobadas; ambos MP4 se decodificaron completos sin errores. La portada del restaurante, sus tarjetas y la galería se comprobaron en escritorio y móvil; original conservado sin cambios. Las tres fotografías nuevas de Otumba se verificaron en el visor y sus originales se cotejaron mediante SHA-256. No se midieron Lighthouse/Core Web Vitals ni dispositivos físicos.
+Auditoría vigente, correcciones y límites en AUDIT.md. TypeScript y ambas compilaciones correctos. Cinco rutas por cinco tamaños, navegación, galerías y video revisados; consola sin errores en las vistas comprobadas. En móvil las fotos de las fichas se muestran completas y el texto aparece debajo.
+JS principal: 73.79 KB gzip; CSS: 8.66 KB gzip. npm run audit:site valida 38 recursos públicos y los hashes de las fotografías originales propias y el logo. Dependencias de producción sin alertas; ocho alertas de herramientas de desarrollo pendientes del parche de picomatch, detalladas en AUDIT.md. No se midieron Lighthouse/Core Web Vitals ni dispositivos físicos.
 
 Capturas actuales: C:/Users/dany/.codex/visualizations/2026/11/17/01a1eaa6-e1cb-7743-ad83-133e0d617d5f/reparacion-edomex/
 
-El servidor de desarrollo sigue disponible para revisión local. El usuario autorizó expresamente el commit y push de esta entrega junto con el video de Otumba. Los próximos pushes requieren una nueva indicación.
+El servidor de desarrollo sigue disponible para revisión local. El usuario autorizó el commit local de esta auditoría; el push queda pendiente de una nueva indicación.

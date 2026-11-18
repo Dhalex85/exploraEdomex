@@ -9,10 +9,10 @@ const circle = Buffer.from('<svg width="424" height="424"><circle cx="212" cy="2
 const lens = await sharp(source).extract({ left: 1124, top: 92, width: 424, height: 424 })
   .composite([{ input: circle, blend: "dest-in" }]).png().toBuffer();
 const icons = [];
-for (const size of [16, 32, 48, 180, 192]) {
+for (const size of [16, 32, 48, 180]) {
   const png = await sharp(lens).resize(size, size).png().toBuffer();
   const name = size === 180 ? "apple-touch-icon.png" : `favicon-${size}.png`;
-  await writeFile(path.join(root, "public", name), png);
+  if (size !== 48) await writeFile(path.join(root, "public", name), png);
   if (size <= 48) icons.push({ size, png });
 }
 // ICO directory entries support embedded PNG and retain alpha at every size.

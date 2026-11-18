@@ -49,7 +49,7 @@ La cámara responde al cursor en escritorio y el paisaje acompaña el scroll. El
 - Menú con teclado, Escape, devolución de foco y ciclo Tab/Shift+Tab comprobados.
 - Consolas revisadas sin errores ni advertencias, también en la compilación bajo /exploraEdomex/.
 - Historial y anclas conservan el comportamiento de la reparación previa.
-- JS principal: 73.83 KB gzip; CSS: 8.74 KB gzip; módulos de movimiento: 46.39 KB gzip bajo demanda.
+- JS principal: 73.79 KB gzip; CSS: 8.66 KB gzip; módulos de movimiento: 46.39 KB gzip bajo demanda.
 - Video de Otumba: reproducción y pausa con teclado, versión móvil, póster, navegación a la estación y decodificación completa de ambos MP4 comprobados. Revisión adicional bajo la base de GitHub Pages.
 - Portada móvil: unos 110 KB. El PNG original del logo pesa 1.43 MB y se conserva.
 No se midieron Lighthouse/Core Web Vitals, no se probaron dispositivos físicos y la auditoría manual no es una certificación WCAG.
@@ -58,4 +58,4 @@ Skills aplicadas: frontend-design, responsive-design, web-design-guidelines y pr
 
 Capturas vigentes: C:/Users/dany/.codex/visualizations/2026/11/17/01a1eaa6-e1cb-7743-ad83-133e0d617d5f/reparacion-edomex/
 
-Entrega con commit y push autorizados expresamente por el usuario al solicitar el video de Otumba. Cualquier push posterior requiere una nueva indicación.
+La ronda posterior de auditoría y limpieza se documenta en AUDIT.md. Retira archivos heredados, corrige el scroll/foco y el desplegable y adapta las portadas a fotos completas en móvil. El usuario autorizó el commit local; el push queda pendiente.

@@ -71,7 +71,6 @@ export const destinations: Destination[] = [
   },
 ];
 
-export const siteHero = station;
 export const getDestination = (slug: string) =>
   destinations.find((destination) => destination.slug === slug);
 

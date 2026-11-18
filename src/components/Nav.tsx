@@ -55,7 +55,9 @@ export function Nav() {
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 901px)");
     const onChange = () => {
+      const dropdownHadFocus = dropdown.current?.contains(document.activeElement);
       if (dropdown.current) dropdown.current.open = false;
+      if (!desktop.matches && dropdownHadFocus) trigger.current?.focus({ preventScroll: true });
       if (!desktop.matches || !dialog.current?.open) return;
       closeMenus(false);
       document.querySelector<HTMLElement>(".site-header .brand")?.focus({ preventScroll: true });

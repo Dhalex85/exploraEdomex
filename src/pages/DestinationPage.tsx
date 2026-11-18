@@ -24,7 +24,7 @@ export function DestinationPage() {
   return <>
     {hero ? <>
       <section className="place-hero" aria-labelledby="place-title">
-        <PhotoImage photo={hero} eager sizes={`(max-width: 759px) ${Math.ceil(610 * hero.width / hero.height)}px, 100vw`} />
+        <PhotoImage photo={hero} eager />
         <div className="place-hero-veil" aria-hidden="true" />
         <div className="shell place-hero-inner"><Breadcrumbs light items={crumbs} /><div className="place-hero-copy"><p className="location-kicker"><MapPin size={17} aria-hidden="true" />{municipality.name} · {destination.category}</p><h1 id="place-title">{destination.name}</h1><Link className="button button-light" to={`${placePath(destination)}#galeria`}><Images size={19} aria-hidden="true" />Abrir su galería</Link></div><p className="place-hero-caption">{hero.caption}</p></div>
       </section>

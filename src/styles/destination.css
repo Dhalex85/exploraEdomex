@@ -53,9 +53,16 @@
   .place-feature { grid-template-columns: 1fr; gap: 27px; }
   .place-feature-media { border-radius: 18px; }
   .place-feature-copy h3 { font-size: 37px; margin-bottom: 18px; }
-  .place-hero, .place-hero-inner { min-height: 610px; }
-  .place-hero > img { object-position: 61% center; }
-  .place-hero-copy { padding-top: 130px; }
+  /* A landscape photograph stays complete on narrow screens. */
+  .place-hero { min-height: 0; background: var(--white); color: var(--ink); }
+  .place-hero > img { position: static; width: 100%; height: auto; object-fit: contain; }
+  .place-hero-veil { display: none; }
+  .place-hero-inner { min-height: 0; padding-block: 12px 26px; }
+  .place-hero .breadcrumbs--light { color: var(--muted); text-shadow: none; }
+  .place-hero-copy { padding-top: 22px; }
+  .place-hero .location-kicker { color: var(--bugambilia); }
+  .place-hero .button-light { background: var(--stone); }
+  .place-hero-caption { color: var(--muted); text-shadow: none; margin-top: 24px; }
   .place-hero h1 { font-size: clamp(45px, 11vw, 68px); }
   .destination-story { grid-template-columns: 1fr; gap: 26px; }
   .story-copy > p { font-size: 14px; }
@@ -64,4 +71,7 @@
   .pending-slots > div { aspect-ratio: 2/1; }
   .pending-place-title { padding-block: 26px; }
   .pending-place-title h1 { font-size: 45px; }
+}
+@media (max-width: 359px) {
+  .municipality-hero h1 { font-size: 56px; }
 }
