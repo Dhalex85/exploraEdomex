@@ -1,0 +1,155 @@
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Maximize2, Minimize2, Pause, Play } from "lucide-react";
+import type { Photograph } from "../data/portfolio";
+import { usePlaybackClock } from "../hooks/usePlaybackClock";
+import { photoGeometry } from "../lib/photoGeometry";
+import { PortfolioImage } from "./PortfolioImage";
+import { Nav } from "./Nav";
+
+const INTERVAL = 8000;
+type Layer = { key: number; index: number; animated: boolean; direction: number };
+
+export function PortfolioGallery({ photos }: { photos: Photograph[] }) {
+  const [active, setActive] = useState(0);
+  const [requested, setRequested] = useState(0);
+  const [layers, setLayers] = useState<Layer[]>([]);
+  const [loaded, setLoaded] = useState<Record<string, boolean>>({});
+  const [reduced, setReduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [paused, setPaused] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [hidden, setHidden] = useState(document.hidden);
+  const [complete, setComplete] = useState(false);
+  const [viewAnimated, setViewAnimated] = useState(false);
+  const [frame, setFrame] = useState({ width: 0, height: 0 });
+  const windowRef = useRef<HTMLButtonElement>(null);
+  const sequence = useRef(0);
+  const pending = useRef({ animated: true, direction: 1 });
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
+  const length = photos.length;
+  const photo = photos[active];
+  const running = !paused && !hidden && !reduced && length > 1;
+  const ready = Boolean(photo && loaded[photo.id]) && layers.length > 0;
+  const clockRunning = running && ready && requested === active;
+  const sizes = complete ? "100vw" : "max(100vw, 135vh)";
+  const currentLayer = layers[layers.length - 1];
+
+  const markReady = useCallback((id: string) => {
+    setLoaded((current) => current[id] ? current : { ...current, [id]: true });
+  }, []);
+
+  const move = useCallback((delta: number, animate: boolean) => {
+    if (length < 2) return;
+    setPaused(true);
+    pending.current = { animated: animate, direction: Math.sign(delta) };
+    setRequested((current) => (current + delta + length) % length);
+  }, [length]);
+
+  useLayoutEffect(() => {
+    const element = windowRef.current;
+    if (!element) return;
+    const measure = () => {
+      setViewAnimated(false);
+      setFrame({ width: element.clientWidth, height: element.clientHeight });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => { setReduced(preference.matches); if (preference.matches) setPaused(true); };
+    const visibility = () => setHidden(document.hidden);
+    preference.addEventListener("change", update);
+    document.addEventListener("visibilitychange", visibility);
+    return () => { preference.removeEventListener("change", update); document.removeEventListener("visibilitychange", visibility); };
+  }, []);
+
+  useEffect(() => {
+    if (!loaded[photos[requested]?.id] || (requested === active && layers.length > 0)) return;
+    const layer: Layer = { key: ++sequence.current, index: requested,
+      animated: pending.current.animated && !reduced && layers.length > 0, direction: pending.current.direction };
+    // Keep outgoing keys alive: their entrance continues even when a new request interrupts it.
+    setLayers((current) => layer.animated ? [...(current.length > 7 ? [current[0], ...current.slice(-6)] : current), layer] : [layer]);
+    setActive(requested);
+  }, [requested, active, loaded, photos, reduced, layers.length]);
+
+  useEffect(() => {
+    if (!hidden && !reduced) return;
+    setLayers((current) => current.length ? [{ ...current[current.length - 1], animated: false }] : current);
+  }, [hidden, reduced]);
+
+  const advance = useCallback(() => {
+    pending.current = { animated: true, direction: 1 };
+    setRequested((active + 1) % length);
+  }, [active, length]);
+  usePlaybackClock(currentLayer?.key ?? 0, INTERVAL, clockRunning, advance);
+
+  const settle = () => setLayers((current) => current.length ? [{ ...current[current.length - 1], animated: false }] : current);
+  const toggleView = (animate: boolean) => {
+    setPaused(true);
+    settle();
+    setViewAnimated(animate && !reduced);
+    setComplete((value) => !value);
+  };
+
+  useEffect(() => {
+    const keyboard = (event: KeyboardEvent) => {
+      if (event.altKey || event.metaKey || event.ctrlKey || (event.target as HTMLElement)?.closest("input,textarea,select")) return;
+      if (event.key === "Tab") setPaused(true);
+      if (event.key === "ArrowLeft") { event.preventDefault(); move(-1, false); }
+      if (event.key === "ArrowRight") { event.preventDefault(); move(1, false); }
+      if (event.key === "Escape") { setViewAnimated(false); setComplete(false); }
+    };
+    window.addEventListener("keydown", keyboard);
+    return () => window.removeEventListener("keydown", keyboard);
+  }, [move]);
+
+  if (!photo) return null;
+  return <div className={`gallery-stage ${complete ? "is-complete" : ""}`} data-view-animated={viewAnimated} role="region" aria-roledescription="carrusel" aria-label="Fotografías aéreas">
+    <Nav><button type="button" className="gallery-icon" onClick={(event) => toggleView(event.detail > 0)} aria-label={complete ? "Volver a vista inmersiva" : "Ver fotografía completa"} title={complete ? "Volver a vista inmersiva" : "Ver fotografía completa"}>{complete ? <Minimize2 size={19} strokeWidth={1.4} aria-hidden="true" /> : <Maximize2 size={19} strokeWidth={1.4} aria-hidden="true" />}</button></Nav>
+    <span className="gallery-preload" aria-hidden="true">
+      {photos.filter((_, index) => index === requested || index === (active + 1) % length).map((item) =>
+        <PortfolioImage key={item.id} photo={item} sizes={sizes} eager priority={item.id === photos[requested]?.id} onReady={() => markReady(item.id)} />)}
+    </span>
+    <button ref={windowRef} type="button" className="gallery-window" aria-label={`${complete ? "Volver a vista inmersiva" : "Ver fotografía completa"}: ${photo.location}`} aria-busy={!ready || requested !== active}
+      onClick={(event) => { if (swiped.current) { swiped.current = false; return; } toggleView(event.detail > 0); }}
+      onPointerDown={(event) => {
+        swiped.current = false;
+        if (event.pointerType === "touch" && event.isPrimary) { touch.current = { x: event.clientX, y: event.clientY }; event.currentTarget.setPointerCapture(event.pointerId); }
+      }} onPointerCancel={() => { touch.current = null; swiped.current = true; }} onPointerUp={(event) => {
+        const start = touch.current; touch.current = null;
+        if (!start || !event.isPrimary) return;
+        const dx = event.clientX - start.x, dy = event.clientY - start.y;
+        if (Math.abs(dx) > 12 || Math.abs(dy) > 12) swiped.current = true;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) move(dx < 0 ? 1 : -1, true);
+      }}>
+      {layers.map((layer) => {
+        const item = photos[layer.index];
+        const geometry = photoGeometry(frame.width, frame.height, item.width / item.height, complete,
+          item.id === "teotihuacan-globos" && frame.width <= 760 ? .43 : .5);
+        return <span className={`gallery-slide ${layer.key === currentLayer?.key ? "is-current" : ""}`} key={layer.key}
+          data-motion={layer.animated} data-direction={layer.direction} aria-hidden={layer.key !== currentLayer?.key}
+          onAnimationEnd={(event) => {
+            if (event.target !== event.currentTarget) return;
+            setLayers((current) => current[current.length - 1]?.key === layer.key ? [current[current.length - 1]] : current);
+          }}>
+          <PortfolioImage photo={item} eager priority={layer.key === currentLayer?.key} sizes={sizes}
+            style={{ transform: `translate3d(${geometry.x}px,0,0) scale(${geometry.scale})` }} />
+        </span>;
+      })}
+      {length > 1 && !reduced && <span className="gallery-progress" aria-hidden="true"><span key={currentLayer?.key ?? "loading"}
+        style={{ animationDuration: `${INTERVAL}ms`, animationPlayState: clockRunning ? "running" : "paused" }} /></span>}
+    </button>
+    <div className="gallery-bar">
+      <div className="gallery-caption" aria-live={running ? "off" : "polite"} aria-atomic="true"><span className="sr-only">Fotografía {active + 1} de {length}. </span>{photo.location}</div>
+      {length > 1 && <div className="gallery-controls" role="group" aria-label="Controles de la galería">
+        <span className="gallery-position" aria-hidden="true">{String(active + 1).padStart(2, "0")}<span> / {String(length).padStart(2, "0")}</span></span>
+        <button className="gallery-icon" type="button" aria-label="Fotografía anterior" onClick={(event) => move(-1, event.detail > 0)}><ArrowLeft size={22} strokeWidth={1.4} aria-hidden="true" /></button>
+        {!reduced && <button className="gallery-icon gallery-play-toggle" type="button" aria-label={paused ? "Reanudar presentación" : "Pausar presentación"} onClick={() => setPaused((value) => !value)}>{paused ? <Play size={17} strokeWidth={1.4} aria-hidden="true" /> : <Pause size={18} strokeWidth={1.4} aria-hidden="true" />}</button>}
+        <button className="gallery-icon" type="button" aria-label="Fotografía siguiente" onClick={(event) => move(1, event.detail > 0)}><ArrowRight size={22} strokeWidth={1.4} aria-hidden="true" /></button>
+      </div>}
+    </div>
+  </div>;
+}

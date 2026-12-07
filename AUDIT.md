@@ -1,45 +1,39 @@
-# Auditoría de EXPLORA EDOMEX — 17 de noviembre de 2026
+# Auditoría — galería grafito de dron, 7 de diciembre de 2026
 
-Ronda de corrección y limpieza, con commit local autorizado por el usuario. Sin push ni despliegue. Se conserva el alcance: Axapusco → Xala → Restaurante San Francisco y Otumba → Estación del Ferrocarril.
+## Alcance final
 
-## Correcciones
+Una sola presentación oscura en la raíz. Cinco fotografías aéreas propias: Teotihuacán, Villa Cristo Rey y tres tomas de Otumba. Sin fotos separadas en tarjetas, regiones, colecciones, video, restaurante, bloques promocionales, menú o pie de página visible.
 
-- src/hooks/useRouteScroll.ts:35 — el scroll/foco aplazado podía interferir con el siguiente clic. Ahora se resuelve durante el efecto de layout; comprobados enlaces consecutivos, anclas e historial.
-- src/styles/site.css:113 — el desplegable se alinea con el extremo de la navegación para permanecer dentro de pantallas de escritorio estrechas. Comprobado alrededor de 901 px.
-- src/components/Nav.tsx:58 — se devuelve el foco al botón móvil si un cambio de tamaño oculta el desplegable enfocado.
-- src/styles/destination.css:56 — las fotos panorámicas ya no se fuerzan a un recorte vertical en móvil. Imagen completa y texto debajo; el escritorio conserva su composición.
-- src/styles/destination.css:76 — Axapusco ya no se parte a 320 px.
-- src/styles/otumba-film.css:40 — escala tipográfica fluida para evitar que el título se desacomode a 768 px.
+El video se trasladó fuera de public a assets-src/audiovisual/otumba, comprobando SHA-256 antes y después de cada traslado. El restaurante conserva su maestro y su entrada de catálogo con published false. Ningún archivo original de fotografía ni el logo se modificó.
 
-## Limpieza
+La nueva fotografía letrasedicion-1.jpg se copió sin cambios; los hashes del archivo suministrado y el maestro coinciden. Su pie, Villa Cristo Rey, deriva de las letras visibles, sin asignar municipio ni información histórica.
 
-Se eliminaron 113 archivos obsoletos: 12 módulos sin conexión con la aplicación, 75 recursos públicos sin referencias, 23 originales de prototipos anteriores, 2 scripts antiguos y la configuración de Tailwind. Los primeros 112 sumaban 43,461,236 bytes; no se cuentan aquí los archivos retirados de node_modules. Tailwind no participaba en los estilos actuales: se retiró junto con 41 paquetes de su árbol. Autoprefixer se conserva.
+## Imágenes
 
-Se simplificaron los créditos para describir únicamente el material vigente. Permanecen los originales propios, las fuentes necesarias para regenerar imágenes actuales, el logo transparente y el video. Se retiraron reglas CSS de navegación que ya no tenían elementos asociados.
+`npm run audit:site`: cinco fotografías, 50 recursos públicos, cero errores, cero módulos sin uso y cero archivos públicos sin uso. Validación de formatos AVIF/WebP, dimensiones, proporciones, archivos decodificables y hashes del logo y los seis maestros propios, incluido el restaurante desactivado.
 
-## Validación reproducible de imágenes
+Cuarenta variantes responsivas de las cinco fotografías activas. Solo se prioriza la imagen actual y se anticipa la siguiente. La imagen utiliza contain con escala y alineación calculadas para la vista inmersiva; el encuadre completo vuelve a escala 1 con transición suave. No hay estiramiento de imágenes ni alteración de color. Los derivados del restaurante no se publican; no se descarga ningún video.
 
-`npm run audit:site` comprueba los datos reales de la aplicación y su grafo de imports. Valida existencia y decodificación de imágenes públicas, dimensiones intrínsecas, anchos de srcSet, proporciones, textos alternativos, créditos y pertenencia de lugares a municipios. Verifica SHA-256 de las cuatro fotografías originales propias y del logo oficial. Reporta código y recursos públicos sin referencia; no borra archivos.
+## Presentación y controles
 
-Resultado final: 7 objetos fotográficos principales, 38 recursos públicos referenciados, cero incidencias, cero módulos o recursos públicos sobrantes. La panorámica del pie, iconos, fuentes y recursos del video también se incluyen en el inventario público. El video y su componente permanecen sin cambios.
+Comprobados en navegador de desarrollo y producción local: avance automático, pausa, navegación anterior/siguiente, recorrido circular, teclas izquierda/derecha, vista de foto completa y salida con Escape. El cambio automático se observó recorriendo las fotos reales. La intervención manual pausa el avance; el usuario puede reanudarlo conservando el tiempo restante. Se comprobó que la línea de progreso se detiene y continúa, y que la siguiente foto llega sin reiniciar los ocho segundos.
 
-## Navegador y compilación
+Se espera a que cargue y se decodifique la fotografía solicitada antes de mostrarla para evitar un cambio a una imagen vacía. Temporizadores y listeners se limpian al desmontar. El temporizador no corre cuando el documento está oculto. La preferencia reduced-motion evita avance automático y transiciones. Navegación de teclado inmediata. Los gestos tienen alternativas de botones y teclado.
 
-- Cinco rutas canónicas en cinco tamaños: 320, 390, 768, aproximadamente 901 (902 efectivos) y 1440 px; 25 combinaciones sin desbordamiento horizontal ni imágenes rotas en las vistas comprobadas.
-- Revisión adicional de navegación en horizontal a 844 × 390.
-- Menú móvil: apertura, cierre, Escape, ciclo de foco y restauración del scroll del fondo. Desplegable de escritorio y Escape.
-- Ancla a municipios: foco en el encabezado, situado bajo la barra fija. Navegación rápida a Otumba y vuelta mediante historial.
-- Galería: las tres fotografías, siguiente, flechas de teclado, Escape y devolución de foco al botón de origen. Las tomas propias mantienen su proporción completa.
-- Video: fuente móvil bajo /exploraEdomex/, duración de 76.3763 s, reproducción con avance del tiempo y pausa.
-- Redirección de /destinos/mi-restaurante y recuperación de combinación municipio/lugar inválida.
-- Consola de producción comprobada sin errores ni advertencias. Sitio en base raíz revisado en desarrollo.
-- `npm run build` y `npm run build:pages`: correctos, con TypeScript estricto.
-- Compilación de Pages: JS principal 73.79 kB gzip; CSS 8.66 kB gzip; animación 46.39 kB gzip bajo demanda.
+Fundido direccional, desplazamiento del 1% y escala 1.025 a 1 durante 800 ms, únicamente sobre transform y opacity. Las capas salientes continúan sin reiniciarse al navegar rápidamente; la transición final libera las anteriores. El zoom entre encuadres también utiliza transform. Ninguna biblioteca de animación añadida. La ubicación y el contador de fotos son el único texto visible junto al logo y los controles. El contador visual se omite en móvil. Fondo grafito #1B1D20, nunca negro puro. La imagen anterior se mantiene opaca bajo la nueva para evitar caídas de luminosidad.
 
-Captura móvil verificada: C:/Users/dany/.codex/visualizations/2026/11/17/01a1eaa6-e1cb-7743-ad83-133e0d617d5f/auditoria/restaurante-320.jpg. Matriz de resultados: responsive.json en esa carpeta.
+## Adaptabilidad y accesibilidad
 
-## Dependencias y límites
+Revisión de viewport móvil estrecho, móvil, tablet, escritorio y orientación horizontal; sin desbordamiento de la galería. La vista completa conserva el encuadre original. Controles táctiles de al menos 44 × 44 px, foco visible, etiquetas accesibles, salto al contenido, heading semántico no visual y anuncios de cambio manual. La reproducción automática no emite anuncios continuos al lector de pantalla.
 
-`npm audit --omit=dev`: cero vulnerabilidades. `npm audit` completo: ocho alertas altas en el árbol de herramientas de desarrollo (Vite y gh-pages), derivadas del mismo aviso de picomatch. La [ficha oficial GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf), consultada el 17 de noviembre, indica que no hay versión parcheada. No se aplicaron downgrades forzados ni overrides incompatibles. No hay entrada de patrones glob de visitantes en esta aplicación estática. El pendiente debe revisarse al publicarse un parche del proveedor.
+La galería se comprobó a 320 × 740, 390 × 844, 768 × 1024, 1024 × 768, 1440 × 1000, 1920 × 1080 y 844 × 390. Capturas finales de esta iteración en portfolio/motion-polish dentro del directorio de visualizaciones de este chat.
 
-Se aplicaron [Web Interface Guidelines](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md), responsive-design y criterios de frontend-design. Reduced motion se revisó en código; no se cambió la preferencia del sistema del usuario. No se midieron Lighthouse/Core Web Vitals ni se probaron dispositivos físicos. La auditoría manual no equivale a una certificación WCAG.
+## Compilación y rendimiento
+
+`npm run build`: TypeScript estricto y compilación Vite correctos. JavaScript principal: 66.49 KB gzip; CSS: 2.08 KB gzip. `npm run test:gallery`: 289 comprobaciones correctas de cobertura, límites del punto de enfoque y encuadre completo en distintas relaciones de aspecto. `npm audit`: cero vulnerabilidades. Recursos locales, AVIF/WebP responsivos y ninguna dependencia añadida. Consola sin errores en las vistas revisadas. `git diff --check` correcto.
+
+## Límites y publicación
+
+No se probaron dispositivos físicos, gestos táctiles en hardware, Lighthouse ni Core Web Vitals. Los gestos y el comportamiento con movimiento reducido se revisaron en código; se comprobaron sus alternativas de control. No se certifica conformidad WCAG ni una tasa de fotogramas.
+
+El enlace opcional de contrataciones no se muestra mientras no exista un canal público suministrado por el propietario. No hay enlaces ficticios ni avisos de configuración en la interfaz. La configuración Vercel sigue preparada; el despliegue remoto no forma parte de las comprobaciones locales. La transformación y sus animaciones están preparadas para commit y push, solicitados por el propietario tras esta validación.

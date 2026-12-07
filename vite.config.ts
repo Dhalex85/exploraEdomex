@@ -2,8 +2,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// Vercel sirve en la raíz ("/"); GitHub Pages necesita "/exploraEdomex/".
-// Para publicar en Pages: `npm run build:pages` (usa vite build --base=/exploraEdomex/).
+// Existing Vite deployment, served from the root on Vercel.
 export default defineConfig({
   base: "/",
   plugins: [react()],

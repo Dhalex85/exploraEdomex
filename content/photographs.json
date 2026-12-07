@@ -1,0 +1,74 @@
+[
+  {
+    "id": "teotihuacan-globos",
+    "master": "assets-src/teotihuacan-globos.jpg",
+    "location": "Teotihuacán, Estado de México",
+    "collection": null,
+    "date": null,
+    "alt": "Vista aérea de Teotihuacán al amanecer, con una pirámide y globos aerostáticos de colores sobre el paisaje.",
+    "featured": true,
+    "order": 1,
+    "discipline": "aerea"
+  },
+  {
+    "id": "villa-cristo-rey-letras",
+    "master": "assets-src/villa-cristo-rey-letras.jpg",
+    "title": "Villa Cristo Rey",
+    "location": "Villa Cristo Rey",
+    "collection": null,
+    "date": null,
+    "alt": "Vista aérea de una ladera con las letras Villa Cristo Rey, viviendas y vegetación bajo un cielo nublado.",
+    "featured": true,
+    "order": 2,
+    "discipline": "aerea"
+  },
+  {
+    "id": "otumba-anden",
+    "master": "assets-src/otumba-propias/anden-aereo.jpg",
+    "title": "La estación y sus vías",
+    "location": "Otumba, Estado de México",
+    "collection": null,
+    "date": null,
+    "alt": "Fotografía aérea de la estación de Otumba, su andén de piedra y las vías entre árboles y construcciones.",
+    "featured": true,
+    "order": 3,
+    "discipline": "aerea"
+  },
+  {
+    "id": "otumba-cenital",
+    "master": "assets-src/otumba-propias/vista-cenital.jpg",
+    "title": "Geometría desde el aire",
+    "location": "Otumba, Estado de México",
+    "collection": null,
+    "date": null,
+    "alt": "Vista cenital de las vías, una cubierta metálica y una estructura circular de piedra rodeadas de vegetación en Otumba.",
+    "featured": true,
+    "order": 4,
+    "discipline": "aerea"
+  },
+  {
+    "id": "san-francisco-fachada",
+    "master": "assets-src/san-francisco-portada.jpg",
+    "title": "Restaurante San Francisco",
+    "location": "Xala, Axapusco, Estado de México",
+    "collection": null,
+    "date": null,
+    "alt": "Fachada amarilla del Restaurante San Francisco, con arcos, columnas blancas y muros de piedra bajo un cielo azul.",
+    "featured": true,
+    "order": 5,
+    "discipline": "terrestre",
+    "published": false
+  },
+  {
+    "id": "otumba-entorno",
+    "master": "assets-src/otumba-propias/entorno-aereo.jpg",
+    "title": "El paisaje de las vías",
+    "location": "Otumba, Estado de México",
+    "collection": null,
+    "date": null,
+    "alt": "Vista aérea oblicua de las vías ferroviarias, el andén y las construcciones entre la vegetación de Otumba.",
+    "featured": true,
+    "order": 6,
+    "discipline": "aerea"
+  }
+]

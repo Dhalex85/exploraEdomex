@@ -1,0 +1,296 @@
+[
+  {
+    "id": "teotihuacan-globos",
+    "location": "Teotihuacán, Estado de México",
+    "collection": null,
+    "date": null,
+    "alt": "Vista aérea de Teotihuacán al amanecer, con una pirámide y globos aerostáticos de colores sobre el paisaje.",
+    "featured": true,
+    "order": 1,
+    "discipline": "aerea",
+    "width": 2560,
+    "height": 1920,
+    "sources": {
+      "webp": [
+        {
+          "file": "images/portfolio/teotihuacan-globos/teotihuacan-globos-640.webp",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos/teotihuacan-globos-1200.webp",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos/teotihuacan-globos-1920.webp",
+          "width": 1920,
+          "height": 1440
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos/teotihuacan-globos-2560.webp",
+          "width": 2560,
+          "height": 1920
+        }
+      ],
+      "avif": [
+        {
+          "file": "images/portfolio/teotihuacan-globos/teotihuacan-globos-640.avif",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos/teotihuacan-globos-1200.avif",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos/teotihuacan-globos-1920.avif",
+          "width": 1920,
+          "height": 1440
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos/teotihuacan-globos-2560.avif",
+          "width": 2560,
+          "height": 1920
+        }
+      ]
+    }
+  },
+  {
+    "id": "villa-cristo-rey-letras",
+    "title": "Villa Cristo Rey",
+    "location": "Villa Cristo Rey",
+    "collection": null,
+    "date": null,
+    "alt": "Vista aérea de una ladera con las letras Villa Cristo Rey, viviendas y vegetación bajo un cielo nublado.",
+    "featured": true,
+    "order": 2,
+    "discipline": "aerea",
+    "width": 2560,
+    "height": 1919,
+    "sources": {
+      "webp": [
+        {
+          "file": "images/portfolio/villa-cristo-rey-letras/villa-cristo-rey-letras-640.webp",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "images/portfolio/villa-cristo-rey-letras/villa-cristo-rey-letras-1200.webp",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "file": "images/portfolio/villa-cristo-rey-letras/villa-cristo-rey-letras-1920.webp",
+          "width": 1920,
+          "height": 1440
+        },
+        {
+          "file": "images/portfolio/villa-cristo-rey-letras/villa-cristo-rey-letras-2560.webp",
+          "width": 2560,
+          "height": 1919
+        }
+      ],
+      "avif": [
+        {
+          "file": "images/portfolio/villa-cristo-rey-letras/villa-cristo-rey-letras-640.avif",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "images/portfolio/villa-cristo-rey-letras/villa-cristo-rey-letras-1200.avif",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "file": "images/portfolio/villa-cristo-rey-letras/villa-cristo-rey-letras-1920.avif",
+          "width": 1920,
+          "height": 1440
+        },
+        {
+          "file": "images/portfolio/villa-cristo-rey-letras/villa-cristo-rey-letras-2560.avif",
+          "width": 2560,
+          "height": 1919
+        }
+      ]
+    }
+  },
+  {
+    "id": "otumba-anden",
+    "title": "La estación y sus vías",
+    "location": "Otumba, Estado de México",
+    "collection": null,
+    "date": null,
+    "alt": "Fotografía aérea de la estación de Otumba, su andén de piedra y las vías entre árboles y construcciones.",
+    "featured": true,
+    "order": 3,
+    "discipline": "aerea",
+    "width": 2560,
+    "height": 1919,
+    "sources": {
+      "webp": [
+        {
+          "file": "images/portfolio/otumba-anden/otumba-anden-640.webp",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "images/portfolio/otumba-anden/otumba-anden-1200.webp",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "file": "images/portfolio/otumba-anden/otumba-anden-1920.webp",
+          "width": 1920,
+          "height": 1440
+        },
+        {
+          "file": "images/portfolio/otumba-anden/otumba-anden-2560.webp",
+          "width": 2560,
+          "height": 1919
+        }
+      ],
+      "avif": [
+        {
+          "file": "images/portfolio/otumba-anden/otumba-anden-640.avif",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "images/portfolio/otumba-anden/otumba-anden-1200.avif",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "file": "images/portfolio/otumba-anden/otumba-anden-1920.avif",
+          "width": 1920,
+          "height": 1440
+        },
+        {
+          "file": "images/portfolio/otumba-anden/otumba-anden-2560.avif",
+          "width": 2560,
+          "height": 1919
+        }
+      ]
+    }
+  },
+  {
+    "id": "otumba-cenital",
+    "title": "Geometría desde el aire",
+    "location": "Otumba, Estado de México",
+    "collection": null,
+    "date": null,
+    "alt": "Vista cenital de las vías, una cubierta metálica y una estructura circular de piedra rodeadas de vegetación en Otumba.",
+    "featured": true,
+    "order": 4,
+    "discipline": "aerea",
+    "width": 2560,
+    "height": 1919,
+    "sources": {
+      "webp": [
+        {
+          "file": "images/portfolio/otumba-cenital/otumba-cenital-640.webp",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "images/portfolio/otumba-cenital/otumba-cenital-1200.webp",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "file": "images/portfolio/otumba-cenital/otumba-cenital-1920.webp",
+          "width": 1920,
+          "height": 1440
+        },
+        {
+          "file": "images/portfolio/otumba-cenital/otumba-cenital-2560.webp",
+          "width": 2560,
+          "height": 1919
+        }
+      ],
+      "avif": [
+        {
+          "file": "images/portfolio/otumba-cenital/otumba-cenital-640.avif",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "images/portfolio/otumba-cenital/otumba-cenital-1200.avif",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "file": "images/portfolio/otumba-cenital/otumba-cenital-1920.avif",
+          "width": 1920,
+          "height": 1440
+        },
+        {
+          "file": "images/portfolio/otumba-cenital/otumba-cenital-2560.avif",
+          "width": 2560,
+          "height": 1919
+        }
+      ]
+    }
+  },
+  {
+    "id": "otumba-entorno",
+    "title": "El paisaje de las vías",
+    "location": "Otumba, Estado de México",
+    "collection": null,
+    "date": null,
+    "alt": "Vista aérea oblicua de las vías ferroviarias, el andén y las construcciones entre la vegetación de Otumba.",
+    "featured": true,
+    "order": 6,
+    "discipline": "aerea",
+    "width": 2560,
+    "height": 1919,
+    "sources": {
+      "webp": [
+        {
+          "file": "images/portfolio/otumba-entorno/otumba-entorno-640.webp",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "images/portfolio/otumba-entorno/otumba-entorno-1200.webp",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "file": "images/portfolio/otumba-entorno/otumba-entorno-1920.webp",
+          "width": 1920,
+          "height": 1440
+        },
+        {
+          "file": "images/portfolio/otumba-entorno/otumba-entorno-2560.webp",
+          "width": 2560,
+          "height": 1919
+        }
+      ],
+      "avif": [
+        {
+          "file": "images/portfolio/otumba-entorno/otumba-entorno-640.avif",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "images/portfolio/otumba-entorno/otumba-entorno-1200.avif",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "file": "images/portfolio/otumba-entorno/otumba-entorno-1920.avif",
+          "width": 1920,
+          "height": 1440
+        },
+        {
+          "file": "images/portfolio/otumba-entorno/otumba-entorno-2560.avif",
+          "width": 2560,
+          "height": 1919
+        }
+      ]
+    }
+  }
+]

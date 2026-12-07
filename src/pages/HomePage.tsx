@@ -1,11 +1,9 @@
-import { useRef } from "react";
-import { Hero } from "../components/Hero";
-import { Destinations } from "../components/Destinations";
-import { useHomeMotion } from "../hooks/useHomeMotion";
-import { FeaturedPlaces } from "../components/FeaturedPlaces";
+import { photographs } from "../data/portfolio";
+import { PortfolioGallery } from "../components/PortfolioGallery";
 
 export function HomePage() {
-  const root = useRef<HTMLDivElement>(null);
-  useHomeMotion(root);
-  return <div className="home-layout" ref={root}><Hero /><Destinations /><FeaturedPlaces /></div>;
+  return <section className="portfolio-gallery" id="fotografia" aria-label="Galería fotográfica">
+    <h1 className="sr-only">Explora Edomex. Fotografía aérea.</h1>
+    <PortfolioGallery photos={photographs} />
+  </section>;
 }

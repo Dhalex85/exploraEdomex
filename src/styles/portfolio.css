@@ -1,0 +1,10 @@
+.site-header { position: absolute; z-index: 5; top: 0; left: var(--gutter); right: var(--gutter); min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { display: inline-flex; flex-shrink: 0; width: 166px; }
+.brand__logo { width: 100%; height: auto; }
+.header-actions { display: flex; align-items: center; gap: 22px; }
+.hiring-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 12px; text-decoration: underline; text-underline-offset: 7px; text-decoration-color: #737373; transition: text-decoration-color .2s var(--ease); }
+.hiring-link:hover { text-decoration-color: currentColor; }
+.not-found { width: calc(100% - var(--gutter) * 2); margin: 80px auto; min-height: 50svh; }
+.not-found h1 { font-size: clamp(48px,7vw,100px); margin-block: 60px 40px; }
+@media (max-width:760px) { .site-header { min-height: 74px; } .brand { width: 138px; } .hiring-link { font-size: 11px; } .header-actions { gap: 12px; } }
+@media (max-height:480px) { .site-header { min-height: 60px; } .brand { width: 125px; } }

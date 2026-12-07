@@ -34,13 +34,14 @@ export function useRouteScroll() {
     activeKey.current = location.key;
     // Layout is committed here. Deferring this work could steal focus/scroll
     // from a second click made immediately after navigating.
-    const id = location.hash === "#destinos" ? "municipios" : location.hash.slice(1);
+    const aliases: Record<string, string> = { destinos: "fotografia", inicio: "fotografia", audiovisual: "fotografia", contacto: "fotografia" };
+    const requestedId = location.hash.slice(1);
+    const id = aliases[requestedId] ?? requestedId;
     const target = id ? document.getElementById(id) : null;
     const saved = navigation === "POP" ? positions.current.get(location.key) : undefined;
     if (saved) window.scrollTo({ left: saved.x, top: saved.y, behavior: "instant" });
     else if (target) {
-      const content = target.querySelector<HTMLElement>(".section-heading, .explore-heading") ?? target;
-      content.scrollIntoView({ behavior: "instant" });
+      target.scrollIntoView({ behavior: "instant" });
     }
     else window.scrollTo({ top: 0, behavior: "instant" });
 

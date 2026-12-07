@@ -32,33 +32,36 @@ const visit = async (file) => {
 };
 await visit(path.join(root, "src/main.tsx"));
 await visit(path.join(root, "index.html"));
-const bundle = await build({ stdin: { contents: 'export { destinations } from "./src/data/destinations"; export { municipalities, homeHero } from "./src/data/municipalities"; export { coverPhoto } from "./src/data/cover";', resolveDir: root }, bundle: true, write: false, platform: "node", format: "esm", define: { "import.meta.env.BASE_URL": '"/"' }, logLevel: "silent" });
+addAsset("images/logo.png"); // Protected official master, retained alongside its web derivative.
+const bundle = await build({ stdin: { contents: 'export { photographs } from "./src/data/portfolio";', resolveDir: root }, bundle: true, write: false, platform: "node", format: "esm", define: { "import.meta.env.BASE_URL": '"/"' }, logLevel: "silent" });
 const data = await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString("base64")}`);
-const photos = [...new Map([data.coverPhoto, data.homeHero, ...data.municipalities.flatMap((m) => [m.hero, m.card]), ...data.destinations.flatMap((p) => [p.hero, ...p.gallery])].filter(Boolean).map((photo) => [photo.id, photo])).values()];
+const photos = data.photographs;
+const manifest = JSON.parse(await readFile(path.join(root, "content/photographs.json"), "utf8"));
+const ids = new Set();
 for (const photo of photos) {
-  if (!photo.alt.trim() || !photo.caption.trim() || !photo.credit.author.trim()) issues.push(`Incomplete photo: ${photo.id}`);
-  addAsset(photo.src);
-  const main = await sharp(path.join(root, "public", photo.src)).metadata();
-  if (main.width !== photo.width || main.height !== photo.height) issues.push(`Incorrect intrinsic dimensions: ${photo.id}`);
-  for (const source of photo.srcSet.split(",")) {
-    const [url, descriptor] = source.trim().split(/\s+/);
-    addAsset(url);
-    const actual = await sharp(path.join(root, "public", url)).metadata();
-    if (actual.width !== Number.parseInt(descriptor, 10)) issues.push(`Incorrect srcSet width: ${url}`);
-    if (Math.abs(actual.width / actual.height - photo.width / photo.height) > .01) issues.push(`Distorted aspect ratio: ${url}`);
+  if (ids.has(photo.id)) issues.push(`Duplicate photo: ${photo.id}`);
+  ids.add(photo.id);
+  if (!photo.alt.trim() || !photo.location.trim() || !Number.isFinite(photo.order)) issues.push(`Incomplete photo: ${photo.id}`);
+  if (!manifest.some((item) => item.id === photo.id)) issues.push(`Missing master entry: ${photo.id}`);
+  for (const format of ["webp", "avif"]) {
+    if (!photo.sources[format].length) issues.push(`Missing responsive format: ${photo.id}`);
+    for (const source of photo.sources[format]) {
+      addAsset(source.file);
+      const actual = await sharp(path.join(root, "public", source.file)).metadata();
+      if (actual.width !== source.width || actual.height !== source.height || actual.format !== (format === "avif" ? "heif" : format)) issues.push(`Incorrect source metadata: ${source.file}`);
+      if (Math.abs(actual.width / actual.height - photo.width / photo.height) > .01) issues.push(`Distorted aspect ratio: ${source.file}`);
+    }
   }
 }
-for (const place of data.destinations) {
-  if (!data.municipalities.some((m) => m.slug === place.municipalitySlug)) issues.push(`Invalid municipality: ${place.slug}`);
-  if (place.hero && !place.gallery.some((p) => p.id === place.hero.id)) issues.push(`Hero missing from gallery: ${place.slug}`);
-}
 for (const file of publicFiles) {
-  try { await stat(file); if (/\.(webp|png|jpg)$/i.test(file)) await sharp(file).stats(); }
+  try { await stat(file); if (/\.(webp|avif|png|jpg)$/i.test(file)) await sharp(file).stats(); }
   catch { issues.push(`Missing or unreadable public asset: ${relative(file)}`); }
 }
 const logoHash = createHash("sha256").update(await readFile(path.join(root, "public/images/logo.png"))).digest("hex");
 if (logoHash !== "d07136c77140cafef61721ba78edf78aaf12ec77f168cf506484f9a81ed76047") issues.push("Official logo has changed");
 const originals = {
+  "assets-src/villa-cristo-rey-letras.jpg": "ed8485413b5300ffd00850aa790b27476486e6bc7b413264e2634150a355ae5d",
+  "assets-src/teotihuacan-globos.jpg": "d64db57750c4faedcdb1f16550536412452863659b474eccea71b5c676a6a7b1",
   "assets-src/san-francisco-portada.jpg": "bad695dde134d11928b0d0a24a1c30aa62d851f17f36be171094d25a4432f618",
   "assets-src/otumba-propias/anden-aereo.jpg": "49b09a95790f026c456a99ddb6d5d7cc0e6f51aeb16c7d510f24311025ffb644",
   "assets-src/otumba-propias/entorno-aereo.jpg": "1bebbcc5358ceec77b192a8566b2aa1309638e37319af076aaf60b6d7ad9a0b9",
