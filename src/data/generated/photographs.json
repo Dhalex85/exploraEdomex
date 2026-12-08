@@ -477,5 +477,73 @@
         }
       ]
     }
+  },
+  {
+    "id": "teotihuacan-globos-panoramica",
+    "location": "Teotihuacán, Estado de México",
+    "collection": null,
+    "date": null,
+    "alt": "Panorámica aérea de Teotihuacán al amanecer, con globos sobre el valle y una pirámide en primer plano a la derecha.",
+    "featured": true,
+    "order": 11,
+    "discipline": "aerea",
+    "width": 2560,
+    "height": 1920,
+    "sources": {
+      "webp": [
+        {
+          "file": "images/portfolio/teotihuacan-globos-panoramica/teotihuacan-globos-panoramica-320.webp",
+          "width": 320,
+          "height": 240
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-panoramica/teotihuacan-globos-panoramica-640.webp",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-panoramica/teotihuacan-globos-panoramica-1200.webp",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-panoramica/teotihuacan-globos-panoramica-1920.webp",
+          "width": 1920,
+          "height": 1440
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-panoramica/teotihuacan-globos-panoramica-2560.webp",
+          "width": 2560,
+          "height": 1920
+        }
+      ],
+      "avif": [
+        {
+          "file": "images/portfolio/teotihuacan-globos-panoramica/teotihuacan-globos-panoramica-320.avif",
+          "width": 320,
+          "height": 240
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-panoramica/teotihuacan-globos-panoramica-640.avif",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-panoramica/teotihuacan-globos-panoramica-1200.avif",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-panoramica/teotihuacan-globos-panoramica-1920.avif",
+          "width": 1920,
+          "height": 1440
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-panoramica/teotihuacan-globos-panoramica-2560.avif",
+          "width": 2560,
+          "height": 1920
+        }
+      ]
+    }
   }
 ]

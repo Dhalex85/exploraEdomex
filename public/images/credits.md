@@ -6,7 +6,7 @@
 
 - Teotihuacán: fotografía aérea de globos y pirámide al amanecer, recibida como edit1.jpg. Maestro intacto en assets-src/teotihuacan-globos.jpg.
 - Otumba: tres fotografías aéreas aportadas como dos.jpg, UNO.jpg y tres.jpg; maestros intactos en assets-src/otumba-propias.
-- Se publican únicamente derivados AVIF/WebP de siete tomas propias de dron, incluidas las dos incorporaciones horizontales de Teotihuacán descritas abajo. La toma vertical se conserva sin publicar.
+- Se publican únicamente derivados AVIF/WebP de ocho tomas propias de dron, incluidas las dos incorporaciones horizontales de Teotihuacán descritas abajo. La toma vertical se conserva sin publicar.
 
 ## Conservado sin publicar
 
@@ -29,3 +29,5 @@ Tres fotografías aéreas propias suministradas por el propietario: DJI_20261206
 La fotografía DJI_20261206072309_0077_D.jpg se retiró de la galería por indicación del propietario. Su maestro permanece intacto; los derivados se archivan fuera de public en assets-src/archivo-web/teotihuacan-globos-sol.
 
 La toma anterior recibida como letrasedicion-1.jpg se conserva sin publicar, con maestro intacto en assets-src/villa-cristo-rey-letras.jpg y derivados archivados fuera de public. La nueva toma DJI_20261119152602_0037_D.jpg de Xala también se retiró por indicación del propietario. Su maestro permanece intacto en assets-src/xala-propias/letras-0037.jpg y sus derivados se archivan en assets-src/archivo-web/xala-letras. Ninguna de las dos aparece en la galería.
+
+La toma horizontal DJI_20261206065419_0039_D.jpg se agregó el 8 de diciembre de 2026. Maestro intacto en assets-src/teotihuacan-propias/globos-piramide-0039.jpg; pie «Teotihuacán». Se publica en AVIF/WebP y participa en el orden aleatorio.

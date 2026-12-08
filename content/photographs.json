@@ -128,5 +128,16 @@
     "featured": true,
     "order": 10,
     "discipline": "aerea"
+  },
+  {
+    "id": "teotihuacan-globos-panoramica",
+    "master": "assets-src/teotihuacan-propias/globos-piramide-0039.jpg",
+    "location": "Teotihuacán, Estado de México",
+    "collection": null,
+    "date": null,
+    "alt": "Panorámica aérea de Teotihuacán al amanecer, con globos sobre el valle y una pirámide en primer plano a la derecha.",
+    "featured": true,
+    "order": 11,
+    "discipline": "aerea"
   }
 ]

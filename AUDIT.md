@@ -4,9 +4,9 @@
 
 ## Alcance
 
-Siete fotografías horizontales propias: tres de Teotihuacán, tres de Otumba y el nuevo paisaje de Xala. El pie de este último muestra exactamente «Xala». Las dos tomas de las letras, la fotografía vertical, el restaurante y el video están fuera de publicación. Sus maestros se conservan intactos; los derivados de las letras están archivados fuera de public.
+Ocho fotografías horizontales propias: cuatro de Teotihuacán, tres de Otumba y el nuevo paisaje de Xala. El pie de este último muestra exactamente «Xala». Las dos tomas de las letras, la fotografía vertical, el restaurante y el video están fuera de publicación. Sus maestros se conservan intactos; los derivados de las letras están archivados fuera de public.
 
-El encabezado, la fotografía y el pie con miniaturas y controles ocupan filas distintas. Se conserva el logo transparente original, el fondo grafito, Instrument Serif y Archivo. La secuencia se mezcla al abrir el documento y conserva siete fotos únicas durante la visita.
+El encabezado, la fotografía y el pie con miniaturas y controles ocupan filas distintas. Se conserva el logo transparente original, el fondo grafito, Instrument Serif y Archivo. La secuencia se mezcla al abrir el documento y conserva ocho fotos únicas durante la visita.
 
 La mejora reduce la escala del pie, aumenta la visibilidad y el tamaño de las miniaturas, identifica la selección con el ámbar del dron y agrega una etiqueta al botón de encuadre desde 600 px. El logo gana tamaño en escritorio. No se agregan dependencias.
 
@@ -16,8 +16,8 @@ Se conserva la entrada de 3.6 segundos: vuelo de 3200 ms, apertura del marco de 
 
 ## Compilación y catálogo
 
-- npm run build: TypeScript y Vite correctos. JavaScript principal 68.60 KB gzip; CSS 3.06 KB gzip.
-- npm run audit:site: siete fotografías, 80 recursos públicos, cero errores y cero módulos o recursos públicos sin uso. Decodificación, formatos, proporciones y hashes del logo y los once maestros propios correctos.
+- npm run build: TypeScript y Vite correctos. JavaScript principal 68.75 KB gzip; CSS 3.06 KB gzip.
+- npm run audit:site: ocho fotografías, 90 recursos públicos, cero errores y cero módulos o recursos públicos sin uso. Decodificación, formatos, proporciones y hashes del logo y los doce maestros propios correctos.
 - npm run test:gallery: 361 comprobaciones geométricas y 100 secuencias aleatorias sin duplicados, omisiones ni mutación del catálogo. Casos vacío y de una foto correctos.
 - git diff --check correcto.
 
@@ -25,9 +25,9 @@ Se conserva la entrada de 3.6 segundos: vuelo de 3200 ms, apertura del marco de 
 
 En navegador de desarrollo se revisaron 320 × 740, 390 × 844, 600 × 900, 768 × 1024, 1024 × 768, 1440 × 1000, 1920 × 1080 y 844 × 390. Sin desbordamiento horizontal; encabezado, foto y pie mantienen su separación. La etiqueta del encuadre se oculta por debajo de 600 px y los controles conservan sus áreas táctiles. Se inspeccionaron visualmente escritorio, móvil y el nuevo punto de corte de 600 px.
 
-Se comprobó el pie exacto «Xala», la carga del paisaje, siete miniaturas y ausencia de ambas fotos de las letras. Selección directa, anterior/siguiente, pausa/reanudación, encuadre completo, Escape y flechas correctos. El cambio mediante teclado indica data-motion=false. Consola sin errores.
+Se comprobó el pie exacto «Xala», la carga del paisaje, ocho miniaturas y ausencia de ambas fotos de las letras. Selección directa, anterior/siguiente, pausa/reanudación, encuadre completo, Escape y flechas correctos. El cambio mediante teclado indica data-motion=false. Consola sin errores.
 
-La compilación de producción local también se abrió en navegador: siete fotos correctas, paisaje decodificado, pie «Xala», intro finalizada y encuadre completo correctos; sin desbordamientos ni errores de consola. El orden observado difiere entre las cargas de desarrollo y producción.
+La compilación de producción local también se abrió en navegador: ocho fotos correctas, paisaje decodificado, pie «Xala», intro finalizada y encuadre completo correctos; sin desbordamientos ni errores de consola. El orden observado difiere entre las cargas de desarrollo y producción.
 
 Capturas actuales: portfolio/refinement-xala/escritorio.jpg y movil.jpg dentro de las visualizaciones de este chat.
 
@@ -36,3 +36,9 @@ Capturas actuales: portfolio/refinement-xala/escritorio.jpg y movil.jpg dentro d
 No se probaron dispositivos físicos, gestos en hardware, Lighthouse ni Core Web Vitals. Movimiento reducido se conserva y revisa en código; no se certifica una tasa de fotogramas.
 
 El propietario solicitó commit y push después de la validación. El despliegue remoto de Vercel se verifica por separado.
+
+## Nueva panorámica DJI 0039
+
+Se agregó DJI_20261206065419_0039_D.jpg con el pie «Teotihuacán». El maestro se copió sin cambios a assets-src/teotihuacan-propias/globos-piramide-0039.jpg: SHA-256 546ffe480a0219e41edd6d17295b2e60bf44375f45a80519dd72c6d440ac6ee1, idéntico al archivo recibido. Se generaron diez derivados AVIF/WebP de 320 a 2560 px. El orden sigue siendo aleatorio.
+
+Compilación, auditoría de ocho fotos y 90 recursos, 361 comprobaciones geométricas y 100 secuencias aleatorias correctas. En esta incorporación se verificaron la foto decodificada, el pie, las ocho miniaturas, el encuadre completo y la ausencia de desbordamientos en el viewport de escritorio y en 390 × 844. Consola sin errores. Captura: portfolio/nueva-0039/galeria.jpg dentro de las visualizaciones del chat. No se cambió el diseño.

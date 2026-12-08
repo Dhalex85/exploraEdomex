@@ -1,8 +1,8 @@
 # Galería aérea inmersiva
 
-Siete fotografías propias en una galería con encabezado y controles independientes. Se mantiene el logo oficial transparente, el fondo grafito #1B1D20, Instrument Serif y Archivo. Los colores proceden de las fotografías. No hay textos ni controles encima de la imagen, por lo que tampoco se utilizan velos sobre las fotografías.
+Ocho fotografías propias en una galería con encabezado y controles independientes. Se mantiene el logo oficial transparente, el fondo grafito #1B1D20, Instrument Serif y Archivo. Los colores proceden de las fotografías. No hay textos ni controles encima de la imagen, por lo que tampoco se utilizan velos sobre las fotografías.
 
-La ubicación se presenta como pie editorial amplio. La tira inferior permite recorrer las siete tomas mediante miniaturas, selección directa, teclado y controles anteriores. En móvil utiliza desplazamiento horizontal y mantiene visible la foto seleccionada. La fotografía vertical se conserva fuera de publicación. La imagen tiene su propia fila; encabezado y controles quedan fuera de su encuadre tanto en móvil como en escritorio. El orden se mezcla al abrir la página, manteniendo siete fotos únicas y miniaturas estables durante la visita.
+La ubicación se presenta como pie editorial amplio. La tira inferior permite recorrer las ocho tomas mediante miniaturas, selección directa, teclado y controles anteriores. En móvil utiliza desplazamiento horizontal y mantiene visible la foto seleccionada. La fotografía vertical se conserva fuera de publicación. La imagen tiene su propia fila; encabezado y controles quedan fuera de su encuadre tanto en móvil como en escritorio. El orden se mezcla al abrir la página, manteniendo ocho fotos únicas y miniaturas estables durante la visita.
 
 ## Entrada: un solo gesto
 
