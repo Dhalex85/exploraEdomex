@@ -1,6 +1,6 @@
 # EXPLORA EDOMEX
 
-Portafolio de fotografía aérea en React, TypeScript y Vite. Una sola presentación oscura a pantalla de navegador: ocho fotografías propias de dron, sin menús, bloques de texto, video ni fotografía del restaurante.
+Portafolio de fotografía aérea en React, TypeScript y Vite. Una sola presentación oscura a pantalla de navegador: siete fotografías propias de dron, sin menús, bloques de texto, video ni fotografía del restaurante.
 
 ## Desarrollo
 
@@ -10,13 +10,13 @@ Portafolio de fotografía aérea en React, TypeScript y Vite. Una sola presentac
 - `npm run build`: preparar imágenes, comprobar tipos y compilar a dist.
 - `npm run preview`: revisar la compilación de producción.
 - `npm run audit:site`: validar imágenes, metadatos, archivos e integridad de los maestros.
-- `npm run test:gallery`: verificar cobertura, proporciones y encuadre en 361 comprobaciones geométricas.
+- `npm run test:gallery`: verificar 361 condiciones geométricas y 100 secuencias aleatorias sin duplicados.
 
 ## Fotografías
 
-`content/photographs.json` es la fuente del catálogo. Cada entrada contiene id, master, location, alt, order, featured y campos opcionales title, collection y date. `published: false` excluye una entrada del catálogo publicado sin eliminar su maestro. La fotografía del restaurante está desactivada así.
+`content/photographs.json` es la fuente del catálogo. Cada entrada contiene id, master, location, alt, order, featured y campos opcionales title, collection y date. `published: false` excluye una entrada del catálogo publicado sin eliminar su maestro. La fotografía del restaurante y la toma vertical de globos están desactivadas así.
 
-Los maestros de Teotihuacán, Villa Cristo Rey y Otumba permanecen intactos en assets-src. Las tres tomas DJI nuevas se conservan en assets-src/teotihuacan-propias; edit1 ya formaba parte del catálogo y no se duplica. El script genera WebP/AVIF de 320, 640, 1200, 1920 y hasta 2560 px sin ampliar los originales ni cambiar su color. Escribe src/data/generated/photographs.json y conserva su caché en .cache. El orden del catálogo establece la secuencia; featured selecciona la imagen social. No editar manualmente el archivo generado.
+Los maestros de Teotihuacán, Villa Cristo Rey y Otumba permanecen intactos en assets-src. Las tres tomas DJI nuevas se conservan en assets-src/teotihuacan-propias; edit1 ya formaba parte del catálogo y no se duplica. El script genera WebP/AVIF de 320, 640, 1200, 1920 y hasta 2560 px sin ampliar los originales ni cambiar su color. Escribe src/data/generated/photographs.json y conserva su caché en .cache. El catálogo mantiene su orden editorial para los metadatos; la presentación se mezcla una vez al abrir el documento, sin modificar ese catálogo ni repetir fotos dentro del recorrido. Cada recarga genera una nueva secuencia; las miniaturas y el historial anterior/siguiente permanecen estables durante la visita. featured selecciona la imagen social. No editar manualmente el archivo generado.
 
 La imagen utiliza contain y una transformación calculada para llenar el marco en la vista inmersiva. El botón de ampliar o tocar la imagen interpola suavemente hasta el encuadre completo, sin alterar los archivos ni sus proporciones. El logo oficial permanece transparente y sin cambios; se sirve su derivado ligero.
 
@@ -24,14 +24,14 @@ La nueva foto de las letras se conserva como assets-src/villa-cristo-rey-letras.
 
 ## Comportamiento de la galería
 
-Fotografía de borde a borde con logo y controles superpuestos. Una tira de ocho miniaturas permite elegir una toma directamente, sin menús ni separar el portafolio por destinos. La fotografía vertical abre completa y el encuadre completo reserva espacio para el encabezado y los controles.
+Encabezado independiente, fotografía en su propio marco y pie con miniaturas y controles fuera de la imagen. Ningún texto o control se superpone a la fotografía y no se añaden velos de color. Una tira de siete miniaturas permite elegir directamente una toma. La fotografía vertical está excluida; su maestro permanece intacto y sus derivados se conservan fuera de public en assets-src/archivo-web/teotihuacan-globos-sol.
 
-Entrada de dron: hélices y despegue (0–2000 ms), apertura del marco (800–2000 ms) y asentamiento de la foto (800–2400 ms). Se espera a la imagen decodificada antes del revelado. Se ejecuta una vez por carga del documento, no al cambiar de foto ni al regresar desde otra ruta. Recargar permite verla de nuevo. Cualquier control o tecla de navegación la omite; el botón Omitir intro pasa el foco a la fotografía. Con movimiento reducido se omite, y el avance automático empieza al terminar la entrada. Sin librerías nuevas.
+Entrada de dron: hélices y despegue (0–3200 ms), apertura del marco (1400–3000 ms) y asentamiento de la foto (1400–3600 ms). El dron tiene detalles azules, ámbar y bugambilia. Se espera a la imagen decodificada antes del revelado. Se ejecuta una vez por carga del documento, no al cambiar de foto ni al regresar desde otra ruta. Recargar permite verla de nuevo. Cualquier control o tecla de navegación la omite; el botón Omitir intro pasa el foco a la fotografía. Con movimiento reducido se omite, y el avance automático empieza al terminar la entrada. Sin librerías nuevas.
 
 - Cambio automático cada ocho segundos, después de que la imagen esté cargada.
 - Fundido direccional de 800 ms con desplazamiento del 1% y escala de 1.025 a 1. Las capas conservan sus claves durante interrupciones; la anterior permanece opaca debajo y las capas transitorias se retiran al terminar. Se espera la decodificación de la imagen entrante.
 - La navegación manual, las teclas y la inspección de una foto pausan la reproducción automática.
-- Flechas del teclado y botones recorren las ocho fotos circularmente. Escape recupera la vista inmersiva.
+- Flechas del teclado y botones recorren las siete fotos circularmente. Escape recupera la vista inmersiva.
 - Gestos táctiles con alternativas de botones y teclado.
 - Pausa y reanudación explícitas conservando el tiempo restante. Al ocultar la página se detienen el temporizador y la línea de progreso; no hay actualizaciones de React por fotograma.
 - Movimiento reducido desactiva transiciones y reproducción automática. La navegación de teclado es inmediata.

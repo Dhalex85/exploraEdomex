@@ -30,7 +30,8 @@
     "alt": "Fotografía vertical de globos a contraluz sobre Teotihuacán, con el sol cerca del horizonte y un gran globo en la parte superior.",
     "featured": true,
     "order": 3,
-    "discipline": "aerea"
+    "discipline": "aerea",
+    "published": false
   },
   {
     "id": "teotihuacan-globos-amanecer",

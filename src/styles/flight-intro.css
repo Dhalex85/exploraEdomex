@@ -1,5 +1,5 @@
 /* One first-visit gesture: drone leads, shutters reveal, photograph settles.
-   Drone: 0–2000 ms. Shutters: 800–2000 ms. Photo: 800–2400 ms.
+   Drone: 0–3200 ms. Shutters: 1400–3000 ms. Photo: 1400–3600 ms.
    Header and controls stay still. All motion is transform / opacity only. */
 .flight-intro { position: absolute; inset: 0; z-index: 2; display: block; overflow: hidden; pointer-events: none; }
 .flight-shutter { position: absolute; left: 0; right: 0; height: 50.1%; background: var(--paper); }
@@ -11,10 +11,10 @@
 .flight-rotor.is-reversed { animation-direction: reverse; }
 .flight-skip { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 4px; gap: 9px; border: 0; color: var(--muted); background: none; font-size: 11px; }
 .gallery-stage[data-intro=waiting] .gallery-reveal { opacity: 0; }
-.gallery-stage[data-intro=flying] .flight-drone { animation: drone-takeoff 2000ms var(--ease) both; }
-.gallery-stage[data-intro=flying] .flight-shutter-top { animation: flight-open-top 1200ms var(--ease) 800ms both; }
-.gallery-stage[data-intro=flying] .flight-shutter-bottom { animation: flight-open-bottom 1200ms var(--ease) 800ms both; }
-.gallery-stage[data-intro=flying] .gallery-reveal { animation: flight-photograph 1600ms var(--ease) 800ms both; }
+.gallery-stage[data-intro=flying] .flight-drone { animation: drone-takeoff 3200ms var(--ease) both; }
+.gallery-stage[data-intro=flying] .flight-shutter-top { animation: flight-open-top 1600ms var(--ease) 1400ms both; }
+.gallery-stage[data-intro=flying] .flight-shutter-bottom { animation: flight-open-bottom 1600ms var(--ease) 1400ms both; }
+.gallery-stage[data-intro=flying] .gallery-reveal { animation: flight-photograph 2200ms var(--ease) 1400ms both; }
 @keyframes flight-rotor { to { transform: rotate(360deg); } }
 @keyframes drone-takeoff {
   0% { opacity: 1; transform: translate3d(0,12vh,0) scale(.84) rotate(-7deg); }

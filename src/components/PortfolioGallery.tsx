@@ -36,10 +36,6 @@ export function PortfolioGallery({ photos }: { photos: Photograph[] }) {
   const intro = useFlightIntro(ready, reduced, hidden);
   const clockRunning = running && ready && requested === active && !intro.active;
   const currentLayer = layers[layers.length - 1];
-  const safeArea = {
-    top: frame.height <= 480 ? 64 : frame.width <= 760 ? 78 : 88,
-    bottom: frame.height <= 480 ? 82 : frame.width <= 1100 ? 164 : 110,
-  };
 
   const markReady = useCallback((id: string) => {
     setLoaded((current) => current[id] ? current : { ...current, [id]: true });
@@ -161,7 +157,7 @@ export function PortfolioGallery({ photos }: { photos: Photograph[] }) {
         const item = photos[layer.index];
         const contained = layer.key === currentLayer?.key ? complete : layer.complete;
         const geometry = photoGeometry(frame.width, frame.height, item.width / item.height, contained,
-          item.id === "teotihuacan-globos" && frame.width <= 760 ? .43 : .5, safeArea);
+          item.id === "teotihuacan-globos" && frame.width <= 760 ? .43 : .5);
         return <span className={`gallery-slide ${layer.key === currentLayer?.key ? "is-current" : ""}`} key={layer.key}
           data-motion={layer.animated} data-direction={layer.direction} aria-hidden={layer.key !== currentLayer?.key}
           onAnimationEnd={(event) => {

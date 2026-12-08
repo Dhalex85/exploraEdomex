@@ -1,4 +1,4 @@
-.site-header { position: absolute; z-index: 5; top: 0; left: var(--gutter); right: var(--gutter); min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.site-header { position: relative; z-index: 5; grid-row: 1; min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .brand { display: inline-flex; flex-shrink: 0; width: 166px; }
 .brand__logo { width: 100%; height: auto; }
 .header-actions { display: flex; align-items: center; gap: 22px; }

@@ -18,7 +18,7 @@ export function useFlightIntro(ready: boolean, reduced: boolean, hidden: boolean
     if (phase === "done") return;
     if (phase === "waiting" && ready) { setPhase("flying"); return; }
     // Escape hatch for a failed image request or a suppressed animationend event.
-    const timer = window.setTimeout(finish, phase === "waiting" ? 4000 : 3000);
+    const timer = window.setTimeout(finish, phase === "waiting" ? 4000 : 4500);
     return () => window.clearTimeout(timer);
   }, [phase, ready, finish]);
 

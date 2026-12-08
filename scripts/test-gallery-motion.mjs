@@ -31,3 +31,20 @@ for (const [width, height] of [[320, 740], [390, 844], [768, 1024], [1024, 768],
 }
 assert.deepEqual(photoGeometry(0, 0, 4 / 3, false), { scale: 1, x: 0, y: 0 });
 console.log(`${checks + 1} gallery geometry checks passed.`);
+
+const shuffledBundle = await build({ entryPoints: ['src/lib/shufflePhotographs.ts'], bundle: true, write: false, format: 'esm', platform: 'node' });
+const { shufflePhotographs } = await import(`data:text/javascript;base64,${Buffer.from(shuffledBundle.outputFiles[0].text).toString('base64')}`);
+const originals = Object.freeze(['a', 'b', 'c', 'd', 'e', 'f', 'g']);
+const sequences = new Set();
+for (let seed = 1; seed <= 100; seed++) {
+  let value = seed;
+  const random = () => { value = (Math.imul(1664525, value) + 1013904223) >>> 0; return value / 4294967296; };
+  const shuffled = shufflePhotographs(originals, random);
+  assert.deepEqual([...shuffled].sort(), [...originals], 'Each pass must include every photograph exactly once');
+  assert.notStrictEqual(shuffled, originals, 'Shuffling must not modify the catalog');
+  sequences.add(shuffled.join(','));
+}
+assert.ok(sequences.size > 90, 'Independent random seeds must produce varied sequences');
+assert.deepEqual(shufflePhotographs([]), []);
+assert.deepEqual(shufflePhotographs(['a']), ['a']);
+console.log('100 shuffled sequences verified: no duplicates, no missing photos, catalog unchanged. Empty/single-photo cases passed.');
