@@ -13,6 +13,11 @@
     "sources": {
       "webp": [
         {
+          "file": "images/portfolio/teotihuacan-globos/teotihuacan-globos-320.webp",
+          "width": 320,
+          "height": 240
+        },
+        {
           "file": "images/portfolio/teotihuacan-globos/teotihuacan-globos-640.webp",
           "width": 640,
           "height": 480
@@ -34,6 +39,11 @@
         }
       ],
       "avif": [
+        {
+          "file": "images/portfolio/teotihuacan-globos/teotihuacan-globos-320.avif",
+          "width": 320,
+          "height": 240
+        },
         {
           "file": "images/portfolio/teotihuacan-globos/teotihuacan-globos-640.avif",
           "width": 640,
@@ -58,6 +68,210 @@
     }
   },
   {
+    "id": "teotihuacan-piramide-globos",
+    "location": "Teotihuacán, Estado de México",
+    "collection": null,
+    "date": null,
+    "alt": "Vista aérea de la pirámide de Teotihuacán rodeada de globos, con un globo rosa y blanco en primer plano.",
+    "featured": true,
+    "order": 2,
+    "discipline": "aerea",
+    "width": 2560,
+    "height": 1920,
+    "sources": {
+      "webp": [
+        {
+          "file": "images/portfolio/teotihuacan-piramide-globos/teotihuacan-piramide-globos-320.webp",
+          "width": 320,
+          "height": 240
+        },
+        {
+          "file": "images/portfolio/teotihuacan-piramide-globos/teotihuacan-piramide-globos-640.webp",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "images/portfolio/teotihuacan-piramide-globos/teotihuacan-piramide-globos-1200.webp",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "file": "images/portfolio/teotihuacan-piramide-globos/teotihuacan-piramide-globos-1920.webp",
+          "width": 1920,
+          "height": 1440
+        },
+        {
+          "file": "images/portfolio/teotihuacan-piramide-globos/teotihuacan-piramide-globos-2560.webp",
+          "width": 2560,
+          "height": 1920
+        }
+      ],
+      "avif": [
+        {
+          "file": "images/portfolio/teotihuacan-piramide-globos/teotihuacan-piramide-globos-320.avif",
+          "width": 320,
+          "height": 240
+        },
+        {
+          "file": "images/portfolio/teotihuacan-piramide-globos/teotihuacan-piramide-globos-640.avif",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "images/portfolio/teotihuacan-piramide-globos/teotihuacan-piramide-globos-1200.avif",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "file": "images/portfolio/teotihuacan-piramide-globos/teotihuacan-piramide-globos-1920.avif",
+          "width": 1920,
+          "height": 1440
+        },
+        {
+          "file": "images/portfolio/teotihuacan-piramide-globos/teotihuacan-piramide-globos-2560.avif",
+          "width": 2560,
+          "height": 1920
+        }
+      ]
+    }
+  },
+  {
+    "id": "teotihuacan-globos-sol",
+    "location": "Teotihuacán, Estado de México",
+    "collection": null,
+    "date": null,
+    "alt": "Fotografía vertical de globos a contraluz sobre Teotihuacán, con el sol cerca del horizonte y un gran globo en la parte superior.",
+    "featured": true,
+    "order": 3,
+    "discipline": "aerea",
+    "width": 2560,
+    "height": 3413,
+    "sources": {
+      "webp": [
+        {
+          "file": "images/portfolio/teotihuacan-globos-sol/teotihuacan-globos-sol-320.webp",
+          "width": 320,
+          "height": 427
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-sol/teotihuacan-globos-sol-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-sol/teotihuacan-globos-sol-1200.webp",
+          "width": 1200,
+          "height": 1600
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-sol/teotihuacan-globos-sol-1920.webp",
+          "width": 1920,
+          "height": 2560
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-sol/teotihuacan-globos-sol-2560.webp",
+          "width": 2560,
+          "height": 3413
+        }
+      ],
+      "avif": [
+        {
+          "file": "images/portfolio/teotihuacan-globos-sol/teotihuacan-globos-sol-320.avif",
+          "width": 320,
+          "height": 427
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-sol/teotihuacan-globos-sol-640.avif",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-sol/teotihuacan-globos-sol-1200.avif",
+          "width": 1200,
+          "height": 1600
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-sol/teotihuacan-globos-sol-1920.avif",
+          "width": 1920,
+          "height": 2560
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-sol/teotihuacan-globos-sol-2560.avif",
+          "width": 2560,
+          "height": 3413
+        }
+      ]
+    }
+  },
+  {
+    "id": "teotihuacan-globos-amanecer",
+    "location": "Teotihuacán, Estado de México",
+    "collection": null,
+    "date": null,
+    "alt": "Globos de colores sobre la pirámide y el paisaje de Teotihuacán a primera luz.",
+    "featured": true,
+    "order": 4,
+    "discipline": "aerea",
+    "width": 2560,
+    "height": 1920,
+    "sources": {
+      "webp": [
+        {
+          "file": "images/portfolio/teotihuacan-globos-amanecer/teotihuacan-globos-amanecer-320.webp",
+          "width": 320,
+          "height": 240
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-amanecer/teotihuacan-globos-amanecer-640.webp",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-amanecer/teotihuacan-globos-amanecer-1200.webp",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-amanecer/teotihuacan-globos-amanecer-1920.webp",
+          "width": 1920,
+          "height": 1440
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-amanecer/teotihuacan-globos-amanecer-2560.webp",
+          "width": 2560,
+          "height": 1920
+        }
+      ],
+      "avif": [
+        {
+          "file": "images/portfolio/teotihuacan-globos-amanecer/teotihuacan-globos-amanecer-320.avif",
+          "width": 320,
+          "height": 240
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-amanecer/teotihuacan-globos-amanecer-640.avif",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-amanecer/teotihuacan-globos-amanecer-1200.avif",
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-amanecer/teotihuacan-globos-amanecer-1920.avif",
+          "width": 1920,
+          "height": 1440
+        },
+        {
+          "file": "images/portfolio/teotihuacan-globos-amanecer/teotihuacan-globos-amanecer-2560.avif",
+          "width": 2560,
+          "height": 1920
+        }
+      ]
+    }
+  },
+  {
     "id": "villa-cristo-rey-letras",
     "title": "Villa Cristo Rey",
     "location": "Villa Cristo Rey",
@@ -65,12 +279,17 @@
     "date": null,
     "alt": "Vista aérea de una ladera con las letras Villa Cristo Rey, viviendas y vegetación bajo un cielo nublado.",
     "featured": true,
-    "order": 2,
+    "order": 5,
     "discipline": "aerea",
     "width": 2560,
     "height": 1919,
     "sources": {
       "webp": [
+        {
+          "file": "images/portfolio/villa-cristo-rey-letras/villa-cristo-rey-letras-320.webp",
+          "width": 320,
+          "height": 240
+        },
         {
           "file": "images/portfolio/villa-cristo-rey-letras/villa-cristo-rey-letras-640.webp",
           "width": 640,
@@ -93,6 +312,11 @@
         }
       ],
       "avif": [
+        {
+          "file": "images/portfolio/villa-cristo-rey-letras/villa-cristo-rey-letras-320.avif",
+          "width": 320,
+          "height": 240
+        },
         {
           "file": "images/portfolio/villa-cristo-rey-letras/villa-cristo-rey-letras-640.avif",
           "width": 640,
@@ -124,12 +348,17 @@
     "date": null,
     "alt": "Fotografía aérea de la estación de Otumba, su andén de piedra y las vías entre árboles y construcciones.",
     "featured": true,
-    "order": 3,
+    "order": 6,
     "discipline": "aerea",
     "width": 2560,
     "height": 1919,
     "sources": {
       "webp": [
+        {
+          "file": "images/portfolio/otumba-anden/otumba-anden-320.webp",
+          "width": 320,
+          "height": 240
+        },
         {
           "file": "images/portfolio/otumba-anden/otumba-anden-640.webp",
           "width": 640,
@@ -152,6 +381,11 @@
         }
       ],
       "avif": [
+        {
+          "file": "images/portfolio/otumba-anden/otumba-anden-320.avif",
+          "width": 320,
+          "height": 240
+        },
         {
           "file": "images/portfolio/otumba-anden/otumba-anden-640.avif",
           "width": 640,
@@ -183,12 +417,17 @@
     "date": null,
     "alt": "Vista cenital de las vías, una cubierta metálica y una estructura circular de piedra rodeadas de vegetación en Otumba.",
     "featured": true,
-    "order": 4,
+    "order": 7,
     "discipline": "aerea",
     "width": 2560,
     "height": 1919,
     "sources": {
       "webp": [
+        {
+          "file": "images/portfolio/otumba-cenital/otumba-cenital-320.webp",
+          "width": 320,
+          "height": 240
+        },
         {
           "file": "images/portfolio/otumba-cenital/otumba-cenital-640.webp",
           "width": 640,
@@ -211,6 +450,11 @@
         }
       ],
       "avif": [
+        {
+          "file": "images/portfolio/otumba-cenital/otumba-cenital-320.avif",
+          "width": 320,
+          "height": 240
+        },
         {
           "file": "images/portfolio/otumba-cenital/otumba-cenital-640.avif",
           "width": 640,
@@ -242,12 +486,17 @@
     "date": null,
     "alt": "Vista aérea oblicua de las vías ferroviarias, el andén y las construcciones entre la vegetación de Otumba.",
     "featured": true,
-    "order": 6,
+    "order": 9,
     "discipline": "aerea",
     "width": 2560,
     "height": 1919,
     "sources": {
       "webp": [
+        {
+          "file": "images/portfolio/otumba-entorno/otumba-entorno-320.webp",
+          "width": 320,
+          "height": 240
+        },
         {
           "file": "images/portfolio/otumba-entorno/otumba-entorno-640.webp",
           "width": 640,
@@ -270,6 +519,11 @@
         }
       ],
       "avif": [
+        {
+          "file": "images/portfolio/otumba-entorno/otumba-entorno-320.avif",
+          "width": 320,
+          "height": 240
+        },
         {
           "file": "images/portfolio/otumba-entorno/otumba-entorno-640.avif",
           "width": 640,

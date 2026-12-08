@@ -12,10 +12,22 @@ for (const [width, height] of [[320, 520], [390, 684], [768, 848], [1440, 724], 
       const actualHeight = Math.min(height, width / ratio) * scale;
       assert.ok(actualWidth + .001 >= width && actualHeight + .001 >= height, 'Cover must fill both axes');
       assert.ok(Math.abs(x) <= (actualWidth - width) / 2 + .001, 'Focal alignment must never reveal an edge');
-      assert.deepEqual(photoGeometry(width, height, ratio, true, focal), { scale: 1, x: 0 }, 'Complete view must preserve the whole photograph');
+      assert.deepEqual(photoGeometry(width, height, ratio, true, focal), { scale: 1, x: 0, y: 0 }, 'Complete view must preserve the whole photograph');
       checks += 3;
     }
   }
 }
-assert.deepEqual(photoGeometry(0, 0, 4 / 3, false), { scale: 1, x: 0 });
+for (const [width, height] of [[320, 740], [390, 844], [768, 1024], [1024, 768], [1440, 1000], [844, 390]]) {
+  for (const ratio of [4 / 3, 3 / 4, 16 / 9, 3]) {
+    const top = height <= 480 ? 64 : 88, bottom = height <= 480 ? 82 : 164;
+    const { scale, y } = photoGeometry(width, height, ratio, true, .5, { top, bottom });
+    const visibleHeight = Math.min(height, width / ratio) * scale;
+    const visibleWidth = Math.min(width, height * ratio) * scale;
+    assert.ok(height / 2 + y - visibleHeight / 2 >= top - .001, 'Full photo must clear the header');
+    assert.ok(height / 2 + y + visibleHeight / 2 <= height - bottom + .001, 'Full photo must clear the controls');
+    assert.ok(visibleWidth <= width + .001, 'Full photo must fit horizontally');
+    checks += 3;
+  }
+}
+assert.deepEqual(photoGeometry(0, 0, 4 / 3, false), { scale: 1, x: 0, y: 0 });
 console.log(`${checks + 1} gallery geometry checks passed.`);

@@ -11,6 +11,39 @@
     "discipline": "aerea"
   },
   {
+    "id": "teotihuacan-piramide-globos",
+    "master": "assets-src/teotihuacan-propias/globos-piramide-0049.jpg",
+    "location": "Teotihuacán, Estado de México",
+    "collection": null,
+    "date": null,
+    "alt": "Vista aérea de la pirámide de Teotihuacán rodeada de globos, con un globo rosa y blanco en primer plano.",
+    "featured": true,
+    "order": 2,
+    "discipline": "aerea"
+  },
+  {
+    "id": "teotihuacan-globos-sol",
+    "master": "assets-src/teotihuacan-propias/globos-sol-0077.jpg",
+    "location": "Teotihuacán, Estado de México",
+    "collection": null,
+    "date": null,
+    "alt": "Fotografía vertical de globos a contraluz sobre Teotihuacán, con el sol cerca del horizonte y un gran globo en la parte superior.",
+    "featured": true,
+    "order": 3,
+    "discipline": "aerea"
+  },
+  {
+    "id": "teotihuacan-globos-amanecer",
+    "master": "assets-src/teotihuacan-propias/amanecer-piramide-0045.jpg",
+    "location": "Teotihuacán, Estado de México",
+    "collection": null,
+    "date": null,
+    "alt": "Globos de colores sobre la pirámide y el paisaje de Teotihuacán a primera luz.",
+    "featured": true,
+    "order": 4,
+    "discipline": "aerea"
+  },
+  {
     "id": "villa-cristo-rey-letras",
     "master": "assets-src/villa-cristo-rey-letras.jpg",
     "title": "Villa Cristo Rey",
@@ -19,7 +52,7 @@
     "date": null,
     "alt": "Vista aérea de una ladera con las letras Villa Cristo Rey, viviendas y vegetación bajo un cielo nublado.",
     "featured": true,
-    "order": 2,
+    "order": 5,
     "discipline": "aerea"
   },
   {
@@ -31,7 +64,7 @@
     "date": null,
     "alt": "Fotografía aérea de la estación de Otumba, su andén de piedra y las vías entre árboles y construcciones.",
     "featured": true,
-    "order": 3,
+    "order": 6,
     "discipline": "aerea"
   },
   {
@@ -43,7 +76,7 @@
     "date": null,
     "alt": "Vista cenital de las vías, una cubierta metálica y una estructura circular de piedra rodeadas de vegetación en Otumba.",
     "featured": true,
-    "order": 4,
+    "order": 7,
     "discipline": "aerea"
   },
   {
@@ -55,7 +88,7 @@
     "date": null,
     "alt": "Fachada amarilla del Restaurante San Francisco, con arcos, columnas blancas y muros de piedra bajo un cielo azul.",
     "featured": true,
-    "order": 5,
+    "order": 8,
     "discipline": "terrestre",
     "published": false
   },
@@ -68,7 +101,7 @@
     "date": null,
     "alt": "Vista aérea oblicua de las vías ferroviarias, el andén y las construcciones entre la vegetación de Otumba.",
     "featured": true,
-    "order": 6,
+    "order": 9,
     "discipline": "aerea"
   }
 ]

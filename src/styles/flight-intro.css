@@ -1,0 +1,33 @@
+/* One first-visit gesture: drone leads, shutters reveal, photograph settles.
+   Drone: 0–2000 ms. Shutters: 800–2000 ms. Photo: 800–2400 ms.
+   Header and controls stay still. All motion is transform / opacity only. */
+.flight-intro { position: absolute; inset: 0; z-index: 2; display: block; overflow: hidden; pointer-events: none; }
+.flight-shutter { position: absolute; left: 0; right: 0; height: 50.1%; background: var(--paper); }
+.flight-shutter-top { top: 0; }
+.flight-shutter-bottom { bottom: 0; }
+.flight-drone { position: absolute; left: 50%; top: 50%; width: clamp(150px,19vw,240px); margin-left: clamp(-120px,-9.5vw,-75px); aspect-ratio: 4 / 3; margin-top: clamp(-90px,-7.125vw,-56.25px); display: block; transform: translate3d(0,12vh,0) scale(.84) rotate(-7deg); }
+.flight-drone svg { width: 100%; height: 100%; overflow: visible; }
+.flight-rotor { transform-box: fill-box; transform-origin: center; animation: flight-rotor 240ms linear infinite; }
+.flight-rotor.is-reversed { animation-direction: reverse; }
+.flight-skip { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 4px; gap: 9px; border: 0; color: var(--muted); background: none; font-size: 11px; }
+.gallery-stage[data-intro=waiting] .gallery-reveal { opacity: 0; }
+.gallery-stage[data-intro=flying] .flight-drone { animation: drone-takeoff 2000ms var(--ease) both; }
+.gallery-stage[data-intro=flying] .flight-shutter-top { animation: flight-open-top 1200ms var(--ease) 800ms both; }
+.gallery-stage[data-intro=flying] .flight-shutter-bottom { animation: flight-open-bottom 1200ms var(--ease) 800ms both; }
+.gallery-stage[data-intro=flying] .gallery-reveal { animation: flight-photograph 1600ms var(--ease) 800ms both; }
+@keyframes flight-rotor { to { transform: rotate(360deg); } }
+@keyframes drone-takeoff {
+  0% { opacity: 1; transform: translate3d(0,12vh,0) scale(.84) rotate(-7deg); }
+  34% { opacity: 1; transform: translate3d(-2vw,0,0) scale(1) rotate(3deg); }
+  55% { opacity: 1; transform: translate3d(1vw,-2vh,0) scale(1) rotate(-4deg); }
+  100% { opacity: 0; transform: translate3d(32vw,-42vh,0) scale(.5) rotate(14deg); }
+}
+@keyframes flight-open-top { to { transform: translateY(-101%); } }
+@keyframes flight-open-bottom { to { transform: translateY(101%); } }
+@keyframes flight-photograph { from { opacity: .4; transform: scale(1.08); } to { opacity: 1; transform: none; } }
+@media (max-width:760px) { .flight-skip { font-size: 10px; gap: 5px; } }
+@media (max-width:360px) { .site-header { gap: 8px; } .header-actions { gap: 8px; } }
+@media (prefers-reduced-motion:reduce) {
+  .flight-intro,.flight-skip { display: none; }
+  .gallery-stage[data-intro] .gallery-reveal { opacity: 1; transform: none; animation: none; }
+}

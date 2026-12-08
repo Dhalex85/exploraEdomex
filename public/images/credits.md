@@ -6,7 +6,7 @@
 
 - Teotihuacán: fotografía aérea de globos y pirámide al amanecer, recibida como edit1.jpg. Maestro intacto en assets-src/teotihuacan-globos.jpg.
 - Otumba: tres fotografías aéreas aportadas como dos.jpg, UNO.jpg y tres.jpg; maestros intactos en assets-src/otumba-propias.
-- Se publican únicamente derivados AVIF/WebP de estas cinco tomas propias de dron.
+- Se publican únicamente derivados AVIF/WebP de ocho tomas propias de dron, incluidas las tres incorporaciones de Teotihuacán descritas abajo.
 
 ## Conservado sin publicar
 
@@ -21,3 +21,7 @@
 - Instrument Serif: Rodrigo Fuenzalida / Frag Type, SIL Open Font License 1.1. https://fonts.google.com/specimen/Instrument+Serif
 - Fuentes locales en public/fonts.
 - Lucide: ISC License. https://lucide.dev/license
+
+## Ampliación de Teotihuacán
+
+Tres fotografías aéreas propias suministradas por el propietario: DJI_20261206070216_0049_D.jpg, DJI_20261206065921_0045_D.jpg y DJI_20261206072309_0077_D.jpg. Copias maestras intactas en assets-src/teotihuacan-propias. La última es vertical; no se recorta el archivo original. edit1.jpg ya estaba incorporada y no se publica dos veces. Las versiones web incluyen 320 px para las miniaturas.

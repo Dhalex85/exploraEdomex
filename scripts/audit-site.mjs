@@ -60,6 +60,9 @@ for (const file of publicFiles) {
 const logoHash = createHash("sha256").update(await readFile(path.join(root, "public/images/logo.png"))).digest("hex");
 if (logoHash !== "d07136c77140cafef61721ba78edf78aaf12ec77f168cf506484f9a81ed76047") issues.push("Official logo has changed");
 const originals = {
+  "assets-src/teotihuacan-propias/globos-piramide-0049.jpg": "38932137cee4df86c82d640142e2d8fc076267b2c92dc8dae1eced42fbcda472",
+  "assets-src/teotihuacan-propias/amanecer-piramide-0045.jpg": "678b757a95efbb5738ffc9353cae30b12edd29cc90db4f8b288498e737b677b8",
+  "assets-src/teotihuacan-propias/globos-sol-0077.jpg": "dbec221c7003e222de5039ed835c7e866160de677b56d98da19895db4874a305",
   "assets-src/villa-cristo-rey-letras.jpg": "ed8485413b5300ffd00850aa790b27476486e6bc7b413264e2634150a355ae5d",
   "assets-src/teotihuacan-globos.jpg": "d64db57750c4faedcdb1f16550536412452863659b474eccea71b5c676a6a7b1",
   "assets-src/san-francisco-portada.jpg": "bad695dde134d11928b0d0a24a1c30aa62d851f17f36be171094d25a4432f618",

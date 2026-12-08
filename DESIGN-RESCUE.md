@@ -1,11 +1,19 @@
-# Galería de dron sobre grafito
+# Galería aérea inmersiva
 
-Una presentación de cinco fotografías, sin menús ni bloques de texto. Marco grafito #1B1D20, lienzo #16181B y tonos marfil suaves para controles; el color pertenece a las propias imágenes y al logo original transparente.
+Ocho fotografías propias en una presentación de borde a borde. Se mantiene el logo oficial transparente, el fondo grafito #1B1D20, Instrument Serif y Archivo. Los colores proceden de las fotografías. Los velos sobre las imágenes sirven únicamente para la lectura del logo y los controles.
 
-Teotihuacán abre la secuencia, seguida de Villa Cristo Rey y tres tomas de Otumba. La toma de Villa Cristo Rey conserva su maestro exacto; su pie utiliza únicamente el nombre visible en las letras. No se infiere municipio. El restaurante y el video permanecen fuera de publicación.
+La ubicación se presenta como pie editorial amplio. La tira inferior permite recorrer las ocho tomas mediante miniaturas, selección directa, teclado y controles anteriores. En móvil utiliza desplazamiento horizontal y mantiene visible la foto seleccionada. La fotografía vertical abre completa; los encuadres completos respetan el espacio del encabezado y los controles.
 
-Fundido fotográfico de 800 ms: la toma anterior se mantiene opaca debajo de la siguiente, evitando el valle de luminosidad de dos imágenes que pierden opacidad a la vez. Cambio direccional del 1% y escala inicial de 1.025 a 1; sin efectos 3D, desenfoques o filtros sobre las fotografías. La entrada espera la carga y decodificación de la imagen. Los cambios rápidos mantienen las capas anteriores estables y las liberan al terminar la transición más reciente.
+## Entrada: un solo gesto
 
-Pies de foto editoriales en escritorio y discretos en móvil. Contador real de cinco fotos, controles de reproducción y flechas; no hay elementos decorativos que compitan con las imágenes. El contador visual se oculta en móvil y se conserva la información accesible.
+| Elemento | Papel | Inicio | Duración | Relación |
+| --- | --- | --- | --- | --- |
+| Dron y hélices | Protagonista | 0 ms | 2000 ms | El despegue conduce la mirada al revelado |
+| Apertura del marco | Apoyo | 800 ms | 1200 ms | Se solapa con la salida del dron |
+| Fotografía | Apoyo | 800 ms | 1600 ms | Se asienta mientras se abre el marco |
 
-El avance automático conserva el tiempo restante al pausar y una línea de progreso sutil acompaña el ritmo. El cambio entre encuadre inmersivo y fotografía completa interpola únicamente la transformación de la imagen. La navegación de teclado es inmediata. El encuadre completo respeta toda la fotografía y elimina la sombra del marco. Sin dependencias nuevas, sin edición de originales, sin bibliotecas de animación adicionales.
+El logo, las miniaturas y los controles permanecen quietos para conservar referencias visuales. No se anima texto por separado. La animación se omite con movimiento reducido y se interrumpe inmediatamente al actuar. Se revisaron fotogramas del tramo entre el despegue y la apertura para comprobar el relevo entre dron y fotografía.
+
+Las fotografías cambian con fundido direccional de 800 ms, conservando las capas salientes y su encuadre hasta concluir. Los movimientos utilizan transform y opacity; no hay animación por fotograma desde React ni dependencias de animación añadidas. La pausa conserva el tiempo restante.
+
+La toma edit1 no se duplica; la foto DJI 0049 adjunta dos veces aparece una sola vez. No se alteran originales ni el logo. Sin video ni fotografía del restaurante en la galería.

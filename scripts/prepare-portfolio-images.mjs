@@ -21,7 +21,7 @@ for (const photo of photographs) {
   const metadata = await sharp(bytes).metadata();
   const originalWidth = metadata.autoOrient?.width ?? metadata.width;
   const originalHeight = metadata.autoOrient?.height ?? metadata.height;
-  const widths = [...new Set([640, 1200, 1920, 2560].filter((w) => w < originalWidth).concat(Math.min(originalWidth, 2560)))];
+  const widths = [...new Set([320, 640, 1200, 1920, 2560].filter((w) => w < originalWidth).concat(Math.min(originalWidth, 2560)))];
   const output = path.join(root, "public/images/portfolio", photo.id);
   await mkdir(output, { recursive: true });
   const sources = { webp: [], avif: [] };
