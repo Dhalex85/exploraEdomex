@@ -16,11 +16,11 @@ Portafolio de fotografía aérea en React, TypeScript y Vite. Una sola presentac
 
 `content/photographs.json` es la fuente del catálogo. Cada entrada contiene id, master, location, alt, order, featured y campos opcionales title, collection y date. `published: false` excluye una entrada del catálogo publicado sin eliminar su maestro. La fotografía del restaurante y la toma vertical de globos están desactivadas así.
 
-Los maestros de Teotihuacán, Villa Cristo Rey y Otumba permanecen intactos en assets-src. Las tres tomas DJI nuevas se conservan en assets-src/teotihuacan-propias; edit1 ya formaba parte del catálogo y no se duplica. El script genera WebP/AVIF de 320, 640, 1200, 1920 y hasta 2560 px sin ampliar los originales ni cambiar su color. Escribe src/data/generated/photographs.json y conserva su caché en .cache. El catálogo mantiene su orden editorial para los metadatos; la presentación se mezcla una vez al abrir el documento, sin modificar ese catálogo ni repetir fotos dentro del recorrido. Cada recarga genera una nueva secuencia; las miniaturas y el historial anterior/siguiente permanecen estables durante la visita. featured selecciona la imagen social. No editar manualmente el archivo generado.
+Los maestros de Teotihuacán, Xala y Otumba permanecen intactos en assets-src; también se conserva el maestro de la foto anterior de las letras, ahora desactivada. Las tres tomas DJI nuevas se conservan en assets-src/teotihuacan-propias; edit1 ya formaba parte del catálogo y no se duplica. El script genera WebP/AVIF de 320, 640, 1200, 1920 y hasta 2560 px sin ampliar los originales ni cambiar su color. Escribe src/data/generated/photographs.json y conserva su caché en .cache. El catálogo mantiene su orden editorial para los metadatos; la presentación se mezcla una vez al abrir el documento, sin modificar ese catálogo ni repetir fotos dentro del recorrido. Cada recarga genera una nueva secuencia; las miniaturas y el historial anterior/siguiente permanecen estables durante la visita. featured selecciona la imagen social. No editar manualmente el archivo generado.
 
 La imagen utiliza contain y una transformación calculada para llenar el marco en la vista inmersiva. El botón de ampliar o tocar la imagen interpola suavemente hasta el encuadre completo, sin alterar los archivos ni sus proporciones. El logo oficial permanece transparente y sin cambios; se sirve su derivado ligero.
 
-La nueva foto de las letras se conserva como assets-src/villa-cristo-rey-letras.jpg. Su pie es «Villa Cristo Rey», tomado del texto visible, sin inferir municipio, fecha o historia.
+De Xala se publica únicamente paisaje-0022.jpg, con el pie exacto «Xala». Las dos fotos de las letras están desactivadas por indicación del propietario: sus maestros se conservan intactos y sus derivados quedan fuera de public, en assets-src/archivo-web/villa-cristo-rey-letras y assets-src/archivo-web/xala-letras.
 
 ## Comportamiento de la galería
 
@@ -45,7 +45,7 @@ Los MP4, póster y notas del video de Otumba están archivados en assets-src/aud
 
 ## Dirección visual
 
-Grafito #1B1D20 y un lienzo ligeramente más profundo #16181B; nunca negro puro como fondo principal. Pies editoriales en Instrument Serif en escritorio y Archivo en móvil, contador discreto de fotografías y controles táctiles mínimos. Sin menús, títulos promocionales ni secciones nuevas. La vista completa elimina la sombra del marco.
+Grafito #1B1D20 y un lienzo ligeramente más profundo #16181B; nunca negro puro como fondo principal. Pies editoriales en Instrument Serif en escritorio y Archivo en móvil, contador discreto de fotografías y controles táctiles mínimos. Sin menús, títulos promocionales ni secciones nuevas. La vista completa elimina la sombra del marco. El pie utiliza una escala contenida y las miniaturas ganan tamaño y visibilidad; el ámbar del dron identifica la selección y la línea de progreso. El botón de encuadre muestra una etiqueta desde 600 px y conserva solo su icono en pantallas pequeñas.
 
 ## Contrataciones
 

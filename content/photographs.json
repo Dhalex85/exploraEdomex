@@ -54,7 +54,8 @@
     "alt": "Vista aérea de una ladera con las letras Villa Cristo Rey, viviendas y vegetación bajo un cielo nublado.",
     "featured": true,
     "order": 5,
-    "discipline": "aerea"
+    "discipline": "aerea",
+    "published": false
   },
   {
     "id": "otumba-anden",
@@ -103,6 +104,29 @@
     "alt": "Vista aérea oblicua de las vías ferroviarias, el andén y las construcciones entre la vegetación de Otumba.",
     "featured": true,
     "order": 9,
+    "discipline": "aerea"
+  },
+  {
+    "id": "xala-letras",
+    "master": "assets-src/xala-propias/letras-0037.jpg",
+    "location": "Xala, Edomex",
+    "collection": null,
+    "date": null,
+    "alt": "Vista aérea de Xala, con letras blancas sobre una ladera, viviendas, árboles y cielo nublado.",
+    "featured": true,
+    "order": 5,
+    "discipline": "aerea",
+    "published": false
+  },
+  {
+    "id": "xala-paisaje",
+    "master": "assets-src/xala-propias/paisaje-0022.jpg",
+    "location": "Xala",
+    "collection": null,
+    "date": null,
+    "alt": "Paisaje aéreo de Xala con campos, árboles, caminos y un cerro bajo un cielo azul con nubes.",
+    "featured": true,
+    "order": 10,
     "discipline": "aerea"
   }
 ]

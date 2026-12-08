@@ -19,3 +19,17 @@ El logo, las miniaturas y los controles permanecen quietos para conservar refere
 Las fotografías cambian con fundido direccional de 800 ms, conservando las capas salientes y su encuadre hasta concluir. Los movimientos utilizan transform y opacity; no hay animación por fotograma desde React ni dependencias de animación añadidas. La pausa conserva el tiempo restante.
 
 La toma edit1 no se duplica; la foto DJI 0049 adjunta dos veces aparece una sola vez. No se alteran originales ni el logo. Sin video ni fotografía del restaurante en la galería.
+
+## Mejora del 8 de diciembre de 2026
+
+Se publica el paisaje nuevo con el pie «Xala» y se retiran ambas tomas de las letras. Los originales permanecen intactos. Se conserva el orden aleatorio y la entrada del dron.
+
+| Antes | Después | Motivo |
+| --- | --- | --- |
+| Pie de hasta 56 px y márgenes menores | Máximo 46 px y más aire entre filas | Dar prioridad a la fotografía |
+| Miniaturas de 60 × 48 px con opacidad .52 | 64 × 52 px con opacidad .72; 48 × 48 px en móvil | Facilitar reconocer y elegir la siguiente toma |
+| Selección blanca y progreso de 2 px | Acento ámbar y progreso de 1 px | Conectar con el dron sin competir con la imagen |
+| Encuadre indicado solo por un icono | Etiqueta «Ver foto completa» desde 600 px | Aclarar el control y conservar espacio en móvil |
+| Logo de 166 px en escritorio | Logo de 180 px y encabezado de 88 px | Mejorar su lectura sin alterar el archivo oficial |
+
+Se comprobaron ocho tamaños entre 320 y 1920 px. El encabezado, la foto y el pie siguen separados. La navegación de teclado permanece inmediata y los efectos de hover se limitan a punteros finos.

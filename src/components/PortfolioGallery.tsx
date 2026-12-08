@@ -135,7 +135,14 @@ export function PortfolioGallery({ photos }: { photos: Photograph[] }) {
     onPointerDownCapture={(event) => { if (intro.active && !(event.target as HTMLElement).closest(".flight-skip")) intro.finish(); }}
     onKeyDownCapture={(event) => { if (intro.active && !(event.target as HTMLElement).closest(".flight-skip")) intro.finish(); }}
     role="region" aria-roledescription="carrusel" aria-label="Fotografías aéreas">
-    <Nav>{intro.active && <button type="button" className="flight-skip" onClick={() => { intro.finish(); windowRef.current?.focus({ preventScroll: true }); }}>Omitir intro <ArrowRight size={13} aria-hidden="true" /></button>}<button type="button" className="gallery-icon" onClick={(event) => toggleView(event.detail > 0)} aria-label={complete ? "Volver a vista inmersiva" : "Ver fotografía completa"} title={complete ? "Volver a vista inmersiva" : "Ver fotografía completa"}>{complete ? <Minimize2 size={19} strokeWidth={1.4} aria-hidden="true" /> : <Maximize2 size={19} strokeWidth={1.4} aria-hidden="true" />}</button></Nav>
+    <Nav>
+      {intro.active && <button type="button" className="flight-skip" onClick={() => { intro.finish(); windowRef.current?.focus({ preventScroll: true }); }}>Omitir intro <ArrowRight size={13} aria-hidden="true" /></button>}
+      <button type="button" className="gallery-icon gallery-view-toggle" onClick={(event) => toggleView(event.detail > 0)}
+        aria-label={complete ? "Volver a vista inmersiva" : "Ver fotografía completa"} title={complete ? "Volver a vista inmersiva" : "Ver fotografía completa"}>
+        <span className="gallery-view-label">{complete ? "Vista inmersiva" : "Ver foto completa"}</span>
+        {complete ? <Minimize2 size={19} strokeWidth={1.4} aria-hidden="true" /> : <Maximize2 size={19} strokeWidth={1.4} aria-hidden="true" />}
+      </button>
+    </Nav>
     <span className="gallery-preload" aria-hidden="true">
       {photos.filter((_, index) => index === requested || index === (active + 1) % length).map((item) =>
         <PortfolioImage key={item.id} photo={item} sizes={imageSizes(item, item.height > item.width)} eager priority={item.id === photos[requested]?.id} onReady={() => markReady(item.id)} />)}
@@ -174,7 +181,7 @@ export function PortfolioGallery({ photos }: { photos: Photograph[] }) {
       {intro.active && <DroneEntrance />}
     </button>
     <div className="gallery-bar">
-      <div className="gallery-caption" aria-live={running ? "off" : "polite"} aria-atomic="true"><span className="sr-only">Fotografía {active + 1} de {length}. {photo.location}.</span><span aria-hidden="true">{photo.location.split(",")[0]}</span></div>
+      <div className="gallery-caption" aria-live={running ? "off" : "polite"} aria-atomic="true"><span className="sr-only">Fotografía {active + 1} de {length}. {photo.location}.</span><span aria-hidden="true">{photo.location.replace(/, Estado de México$/, "")}</span></div>
       {length > 1 && <div className="gallery-filmstrip" ref={filmstripRef} role="group" aria-label="Seleccionar fotografía">
         {photos.map((item, index) => <button type="button" className="gallery-thumbnail" key={item.id}
           aria-current={index === active ? "true" : undefined} aria-label={`Ver fotografía ${index + 1}: ${item.location}`}
@@ -184,9 +191,9 @@ export function PortfolioGallery({ photos }: { photos: Photograph[] }) {
       </div>}
       {length > 1 && <div className="gallery-controls" role="group" aria-label="Controles de la galería">
         <span className="gallery-position" aria-hidden="true">{String(active + 1).padStart(2, "0")}<span> / {String(length).padStart(2, "0")}</span></span>
-        <button className="gallery-icon" type="button" aria-label="Fotografía anterior" onClick={(event) => move(-1, event.detail > 0)}><ArrowLeft size={22} strokeWidth={1.4} aria-hidden="true" /></button>
-        {!reduced && <button className="gallery-icon gallery-play-toggle" type="button" aria-label={paused ? "Reanudar presentación" : "Pausar presentación"} onClick={() => setPaused((value) => !value)}>{paused ? <Play size={17} strokeWidth={1.4} aria-hidden="true" /> : <Pause size={18} strokeWidth={1.4} aria-hidden="true" />}</button>}
-        <button className="gallery-icon" type="button" aria-label="Fotografía siguiente" onClick={(event) => move(1, event.detail > 0)}><ArrowRight size={22} strokeWidth={1.4} aria-hidden="true" /></button>
+        <button className="gallery-icon" type="button" aria-label="Fotografía anterior" title="Fotografía anterior" onClick={(event) => move(-1, event.detail > 0)}><ArrowLeft size={22} strokeWidth={1.4} aria-hidden="true" /></button>
+        {!reduced && <button className="gallery-icon gallery-play-toggle" type="button" aria-label={paused ? "Reanudar presentación" : "Pausar presentación"} title={paused ? "Reanudar presentación" : "Pausar presentación"} onClick={() => setPaused((value) => !value)}>{paused ? <Play size={17} strokeWidth={1.4} aria-hidden="true" /> : <Pause size={18} strokeWidth={1.4} aria-hidden="true" />}</button>}
+        <button className="gallery-icon" type="button" aria-label="Fotografía siguiente" title="Fotografía siguiente" onClick={(event) => move(1, event.detail > 0)}><ArrowRight size={22} strokeWidth={1.4} aria-hidden="true" /></button>
       </div>}
     </div>
   </div>;

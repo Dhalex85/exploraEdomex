@@ -60,6 +60,8 @@ for (const file of publicFiles) {
 const logoHash = createHash("sha256").update(await readFile(path.join(root, "public/images/logo.png"))).digest("hex");
 if (logoHash !== "d07136c77140cafef61721ba78edf78aaf12ec77f168cf506484f9a81ed76047") issues.push("Official logo has changed");
 const originals = {
+  "assets-src/xala-propias/paisaje-0022.jpg": "e97baec98e47ea97a386b18fbc97ff017dc81b4a98f8abfae597c4ff87593a5b",
+  "assets-src/xala-propias/letras-0037.jpg": "715183d615231e324a51fc3b33a6ed3ad66c3710c8493590dcb346e548eac302",
   "assets-src/teotihuacan-propias/globos-piramide-0049.jpg": "38932137cee4df86c82d640142e2d8fc076267b2c92dc8dae1eced42fbcda472",
   "assets-src/teotihuacan-propias/amanecer-piramide-0045.jpg": "678b757a95efbb5738ffc9353cae30b12edd29cc90db4f8b288498e737b677b8",
   "assets-src/teotihuacan-propias/globos-sol-0077.jpg": "dbec221c7003e222de5039ed835c7e866160de677b56d98da19895db4874a305",
