@@ -20,7 +20,7 @@ Los maestros de Teotihuacán, Xala y Otumba permanecen intactos en assets-src; t
 
 La imagen utiliza contain y una transformación calculada para llenar el marco en la vista inmersiva. El botón de ampliar o tocar la imagen interpola suavemente hasta el encuadre completo, sin alterar los archivos ni sus proporciones. El logo oficial permanece transparente y sin cambios; se sirve su derivado ligero.
 
-De Xala se publica únicamente paisaje-0022.jpg, con el pie exacto «Xala». Las dos fotos de las letras están desactivadas por indicación del propietario: sus maestros se conservan intactos y sus derivados quedan fuera de public, en assets-src/archivo-web/villa-cristo-rey-letras y assets-src/archivo-web/xala-letras.
+De Xala se publica únicamente paisaje-0022-actualizado.jpg, con el pie exacto «Xala». La versión anterior del paisaje queda conservada fuera de publicación; sus derivados están en assets-src/archivo-web/xala-paisaje-anterior. Las dos fotos de las letras están desactivadas por indicación del propietario: sus maestros se conservan intactos y sus derivados quedan fuera de public, en assets-src/archivo-web/villa-cristo-rey-letras y assets-src/archivo-web/xala-letras.
 
 ## Comportamiento de la galería
 

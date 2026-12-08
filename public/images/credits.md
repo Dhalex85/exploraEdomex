@@ -2,7 +2,7 @@
 
 ## Publicado
 
-- Xala: paisaje propio proporcionado como dji_fly_20261129_145832_0022_1795986515379_photo.jpg. Maestro intacto en assets-src/xala-propias/paisaje-0022.jpg. Pie: «Xala», según indicación del propietario.
+- Xala: paisaje propio proporcionado como dji_fly_20261129_145832_0022_1795986515379_photo.jpg. Versión actual proporcionada el 8 de diciembre de 2026, con maestro intacto en assets-src/xala-propias/paisaje-0022-actualizado.jpg. El maestro anterior se conserva en paisaje-0022.jpg y sus derivados están fuera de public. Pie: «Xala», según indicación del propietario.
 
 - Teotihuacán: fotografía aérea de globos y pirámide al amanecer, recibida como edit1.jpg. Maestro intacto en assets-src/teotihuacan-globos.jpg.
 - Otumba: tres fotografías aéreas aportadas como dos.jpg, UNO.jpg y tres.jpg; maestros intactos en assets-src/otumba-propias.

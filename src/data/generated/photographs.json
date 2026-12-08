@@ -411,7 +411,7 @@
     }
   },
   {
-    "id": "xala-paisaje",
+    "id": "xala-paisaje-actualizado",
     "location": "Xala",
     "collection": null,
     "date": null,
@@ -424,54 +424,54 @@
     "sources": {
       "webp": [
         {
-          "file": "images/portfolio/xala-paisaje/xala-paisaje-320.webp",
+          "file": "images/portfolio/xala-paisaje-actualizado/xala-paisaje-actualizado-320.webp",
           "width": 320,
           "height": 222
         },
         {
-          "file": "images/portfolio/xala-paisaje/xala-paisaje-640.webp",
+          "file": "images/portfolio/xala-paisaje-actualizado/xala-paisaje-actualizado-640.webp",
           "width": 640,
           "height": 443
         },
         {
-          "file": "images/portfolio/xala-paisaje/xala-paisaje-1200.webp",
+          "file": "images/portfolio/xala-paisaje-actualizado/xala-paisaje-actualizado-1200.webp",
           "width": 1200,
           "height": 831
         },
         {
-          "file": "images/portfolio/xala-paisaje/xala-paisaje-1920.webp",
+          "file": "images/portfolio/xala-paisaje-actualizado/xala-paisaje-actualizado-1920.webp",
           "width": 1920,
           "height": 1330
         },
         {
-          "file": "images/portfolio/xala-paisaje/xala-paisaje-2560.webp",
+          "file": "images/portfolio/xala-paisaje-actualizado/xala-paisaje-actualizado-2560.webp",
           "width": 2560,
           "height": 1773
         }
       ],
       "avif": [
         {
-          "file": "images/portfolio/xala-paisaje/xala-paisaje-320.avif",
+          "file": "images/portfolio/xala-paisaje-actualizado/xala-paisaje-actualizado-320.avif",
           "width": 320,
           "height": 222
         },
         {
-          "file": "images/portfolio/xala-paisaje/xala-paisaje-640.avif",
+          "file": "images/portfolio/xala-paisaje-actualizado/xala-paisaje-actualizado-640.avif",
           "width": 640,
           "height": 443
         },
         {
-          "file": "images/portfolio/xala-paisaje/xala-paisaje-1200.avif",
+          "file": "images/portfolio/xala-paisaje-actualizado/xala-paisaje-actualizado-1200.avif",
           "width": 1200,
           "height": 831
         },
         {
-          "file": "images/portfolio/xala-paisaje/xala-paisaje-1920.avif",
+          "file": "images/portfolio/xala-paisaje-actualizado/xala-paisaje-actualizado-1920.avif",
           "width": 1920,
           "height": 1330
         },
         {
-          "file": "images/portfolio/xala-paisaje/xala-paisaje-2560.avif",
+          "file": "images/portfolio/xala-paisaje-actualizado/xala-paisaje-actualizado-2560.avif",
           "width": 2560,
           "height": 1773
         }

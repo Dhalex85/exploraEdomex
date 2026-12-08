@@ -16,8 +16,8 @@ Se conserva la entrada de 3.6 segundos: vuelo de 3200 ms, apertura del marco de 
 
 ## Compilación y catálogo
 
-- npm run build: TypeScript y Vite correctos. JavaScript principal 68.75 KB gzip; CSS 3.06 KB gzip.
-- npm run audit:site: ocho fotografías, 90 recursos públicos, cero errores y cero módulos o recursos públicos sin uso. Decodificación, formatos, proporciones y hashes del logo y los doce maestros propios correctos.
+- npm run build: TypeScript y Vite correctos. JavaScript principal 68.77 KB gzip; CSS 3.06 KB gzip.
+- npm run audit:site: ocho fotografías, 90 recursos públicos, cero errores y cero módulos o recursos públicos sin uso. Decodificación, formatos, proporciones y hashes del logo y los trece maestros propios correctos.
 - npm run test:gallery: 361 comprobaciones geométricas y 100 secuencias aleatorias sin duplicados, omisiones ni mutación del catálogo. Casos vacío y de una foto correctos.
 - git diff --check correcto.
 
@@ -42,3 +42,9 @@ El propietario solicitó commit y push después de la validación. El despliegue
 Se agregó DJI_20261206065419_0039_D.jpg con el pie «Teotihuacán». El maestro se copió sin cambios a assets-src/teotihuacan-propias/globos-piramide-0039.jpg: SHA-256 546ffe480a0219e41edd6d17295b2e60bf44375f45a80519dd72c6d440ac6ee1, idéntico al archivo recibido. Se generaron diez derivados AVIF/WebP de 320 a 2560 px. El orden sigue siendo aleatorio.
 
 Compilación, auditoría de ocho fotos y 90 recursos, 361 comprobaciones geométricas y 100 secuencias aleatorias correctas. En esta incorporación se verificaron la foto decodificada, el pie, las ocho miniaturas, el encuadre completo y la ausencia de desbordamientos en el viewport de escritorio y en 390 × 844. Consola sin errores. Captura: portfolio/nueva-0039/galeria.jpg dentro de las visualizaciones del chat. No se cambió el diseño.
+
+## Sustitución del paisaje de Xala
+
+La versión nueva recibida con el mismo nombre externo sustituye al paisaje anterior. Maestro intacto en assets-src/xala-propias/paisaje-0022-actualizado.jpg, SHA-256 c30ad18736e3de5efa3e910109582ddecedbdfe1bc755085b7981324eaa62378, idéntico al archivo recibido. El maestro previo permanece intacto y sus derivados están archivados en assets-src/archivo-web/xala-paisaje-anterior. Las nuevas rutas xala-paisaje-actualizado evitan reutilizar la versión anterior en caché. El pie sigue siendo «Xala» y hay ocho fotos activas.
+
+Compilación, auditoría (ocho fotos, 90 recursos, trece maestros protegidos), 361 comprobaciones geométricas y 100 secuencias aleatorias correctas. En navegador se verificaron la nueva ruta de imagen, decodificación, pie y encuadre completo. Consola sin errores. Captura en portfolio/xala-reemplazo/galeria.jpg dentro de las visualizaciones del chat.
